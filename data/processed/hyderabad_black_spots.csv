@@ -1,0 +1,50 @@
+﻿sl_no,zone,police_station,road_no,location_name,start_km,end_km,accidents_2023,accidents_2024,accidents_2025,total_accidents,fatalities_2023,fatalities_2024,fatalities_2025,total_fatalities
+1,Secunderabad,Domalguda,NH - 44 (Nagpur to Hyderabad),"(CHILDREN PARK, TANKBUND) Alluri Seetharamaju Statue to Komaram Bheem Statue)",3.8,3.3,5,1,2,8,3.0,0.0,1.0,4
+2,Secunderabad,Domalguda,,"(OLD LOVE / BADE MIYA KABAB, UPPER TANKBUND) Yellama Temple to Maqboom Mohiuddin Statue",3.2,2.7,1,3,2,6,1.0,3.0,2.0,6
+3,Secunderabad,Domalguda,,"(LEPAKSHI, UPPER TANKBUND) Pooja Stall to Bade Miya Kabab",2.4,1.9,0,4,1,5,0.0,3.0,1.0,4
+4,Rajendranagar,Kamathipura,NH - 44 (Hyderabad to,(PURANAPOOL SHAMSHANGAHT) Puranapool X Road to Bhadurpura X Road,2.5,3.0,1,4,3,8,1.0,4.0,2.0,7
+5,Rajendranagar,Bahadurpura,,(ZOO PARK / TADBUN X ROADS) Bahadurpura X Road to Zoo Park,4.0,4.5,3,2,5,10,3.0,3.0,4.0,10
+6,Rajendranagar,Rajendranagar,Bangalore),(BUDVEL RAILWAY STATION ROAD) Budvel Railway Station Road to Starting point of AG College Flyover on NH-44,10.4,9.9,7,1,1,9,6.0,1.0,1.0,8
+7,Shamshabad,RGIA,NH - 44 (Hyderabad to Bangalore),(Gaganpahad) Gaganpahad Metro Chas & Carry to AKR Bar,12.4,12.9,4,7,4,15,4.0,7.0,4.0,15
+8,Shamshabad,RGIA,,"(Satamrai) Sri Ramachandra Temple, Shamshabad to RR Convention, Satamrai",12.48,15.4,2,5,1,8,2.0,5.0,0.0,7
+9,Shamshabad,RGIA,,"(Simplex) Helios Stone - Imported marble - Exotics to ABC Spacery, Satamrai, Shamshabad",15.5,15.7,3,2,1,6,3.0,1.0,1.0,5
+10,Shamshabad,RGIA,,"(Shamshabad) MRO Office Kaman, Shamshabad to Begum's India Garden Function hall",17.2,17.66,7,7,7,21,7.0,7.0,7.0,21
+11,Shamshabad,RGIA,,"(Thondupally) Indiana Bakery to Masjid E Noori, Shamshabad",18.5,18.7,2,6,5,13,,,,0
+12,Jubilee Hills,SR Nagar,,(ESI HOSPITAL / ERRAGADDA) ESI Metro Station to Gokul Theatre,6.6,7.1,1,4,9,14,1.0,2.0,3.0,6
+13,Jubilee Hills,SR Nagar,,(MAITRIVANAM JUNCTION) Maitrivanam Junction to Umesh chandra Statue,4.7,5.2,1,4,0,5,1.0,1.0,0.0,2
+14,Jubilee Hills,Sanathnagar,NH - 65 (Pune to Hyderabad),(Moosapet) From Super Gas Auto LPG to Metro Piller no. A960 of Sanathnagar,0.4,0.9,1,2,2,5,1.0,1.0,2.0,4
+15,Jubilee Hills,Sanathnagar,,"(Bharathnagar) Metro Piller no. A901 to A914, Sanathnagar, Hyderabad",0.4,0.9,1,4,0,5,1.0,4.0,0.0,5
+16,Khairathabad,Khairathabad,,"OLD PS SAIFABAD TO GLOBAL HOSPITAL, LAKDIKAPOOL",0.4,0.9,4,2,2,8,2.0,1.0,2.0,5
+17,Golconda,Begum Bazar,NH - 65 (Hyderabad to Vijaywada),(MJ Market) MJ Market to Gandhi Bhavan Road,2.0,2.5,1,0,6,7,1.0,0.0,2.0,3
+18,Golconda,Afzalgunj,,(Afzalgunj T Junction) AFZALGUNJ T JUNCTION to Shivaji Bridge,3.5,4.0,4,1,0,5,3.0,1.0,0.0,4
+19,Golconda,Afzalgunj,,"(CBS, Gowliguda) Shivaji Bridge Signal to CBS, GOWLIGUDA",4.0,4.5,4,1,0,5,2.0,1.0,0.0,3
+20,Golconda,Afzalgunj,,(Chaderghat X Road) CHADERGHAT X ROAD to SAI BABA TEMPLE,5.0,5.5,1,1,3,5,1.0,1.0,0.0,2
+21,Charminar,Chaderghat,,(NALGONDA X ROAD) (Nalgonda X Road to Malakpet RUB),6.5,7.0,1,3,2,6,1.0,3.0,2.0,6
+22,Charminar,Chaderghat,,(MALAKPET GUNJ / CHERMAS) (Malakpet Gunj to PVR Mall,7.0,7.5,5,3,3,11,5.0,2.0,3.0,10
+23,Charminar,Malakpet,,(MOOSARAMBAGH X ROAD) Moon Bean bar to Captial Hotel,8.0,8.5,3,2,2,7,3.0,1.0,2.0,6
+24,Charminar,Malakpet,,(VAIBHAV BUS STOP / DILSUKH NAGAR) Vibhav Bus Stop to Karthika Hospital,9.5,10.0,1,4,0,5,1.0,3.0,0.0,4
+25,Rajendranagar,Chandrayangutta,NH- 765 (Chandrayangutta to Srisailam),(MBNR X ROAD / KESHAVGIRI T JN.) MBNR to Bandalaguda X Road,4.2,4.7,4,3,1,8,1.0,2.0,1.0,4
+26,Golconda,Langer House,NH - 163 (Vikrabad to Hyderabad),(Bapughat) BAPUGHAT to Tippu Khan Signal,10.0,10.5,3,3,2,8,3.0,3.0,2.0,8
+27,Rajendranagar,Rajendranagar,Other Road,"(PVNR Pillar No. 168 to 184) Cinepolis (Upparapally), Royal Colony, Rambagh Colony",,,3,1,1,5,3.0,0.0,1.0,4
+28,Rajendranagar,Rajendranagar,Other Road,"(PVNR Pillar No. 138 to 156 ) (Cross road, Hyderguda, Rajendranagar)",,,4,1,1,6,4.0,1.0,1.0,6
+29,Rajendranagar,Mailardevpally,Other Road,(Durga Nagar X Road ) Mailardevpally wines to Durganagar X road,,,2,1,2,5,2.0,1.0,2.0,5
+30,Rajendranagar,Mailardevpally,Other Road,Airport road / (Mehfil Hotel to Prime function hall),,,2,3,2,7,2.0,3.0,2.0,7
+31,Rajendranagar,Chandrayangutta,Other Road,(Bandlaguda X Road) Bandlaguda PS to Highway Restaurent,,,9,3,5,17,5.0,3.0,5.0,13
+32,Rajendranagar,Chandrayangutta,Other Road,"(Omer Hotel, Baba Nagar) Omer Hotel to Poolbagh",,,3,3,3,9,1.0,1.0,3.0,5
+33,Golconda,Golconda,Other Road,(Ramdevguda Signal) ( Sarvatra sports Complex to Ayurvedic Hospital,,,3,0,5,8,3.0,0.0,3.0,6
+34,Golconda,Langer House,Other Road,(Laxmi Nagar) ( Pillar No. 65 Gudimalkapur Pelicon Signal to Mytri Hospital Crystal building),,,2,2,1,5,2.0,0.0,1.0,3
+35,Golconda,Langer House,Other Road,"Pillar No. 100 to 116, Mogal ka Naala",,,7,2,0,9,5.0,1.0,0.0,6
+36,Golconda,Langer House,Other Road,(Langer House Dargah / Military Hospital) (Langer House Dargah to Panchakhana Masjid near Military Hospital),,,4,1,1,6,3.0,1.0,1.0,5
+37,Secunderabad,Mahankali,Other Road,Plaza X Road near Parade Ground (Plaz to SBI X Road),,,2,1,2,5,0.0,0.0,2.0,2
+38,Secunderabad,Nallakunta,Other Road,Vidaya Nagar X Road (Vidya Nagar X Road to Papaji Dhaba),,,3,2,3,8,1.0,1.0,2.0,4
+39,Secunderabad,Nallakunta,Other Road,Tilak Nagar RUB Fever Hospital to wards Bhatukamma kunta Signal),,,2,5,0,7,1.0,1.0,0.0,2
+40,Secunderabad,O U Sity,Other Road,Habsiguda X Road ( Street No. 8 to Habsiguda Fire Station,,,6,5,6,17,6.0,2.0,4.0,12
+41,Secunderabad,O U Sity,Other Road,Tarnaka X Road (Tarnaka X Road to habsiguda Fire Station),,,9,3,3,15,7.0,2.0,1.0,10
+42,Secunderabad,Lallaguda,Other Road,Mettuguda X Road (Mettuguda metro Station to Alugadda Bavi X Road),,,3,1,4,8,2.0,1.0,3.0,6
+43,Secunderabad,OU Sity,Other Road,Adikmet (Non Teaching Function Hall OU to Ramalayam),,,1,3,2,6,1.0,3.0,1.0,5
+44,Khairathabad,Sultan Bazar,Other Road,( Womens College) Andhra Bank Koti to DMHS Signal,0.3,0.9,2,3,0,5,1.0,2.0,0.0,3
+45,Charminar,Santosh Nagar,Other Road,(Pisalbanda X Road) Pisalbanda X road to Owais Hospital,,,2,6,0,8,0.0,5.0,0.0,5
+46,Jubilee Hills,Banjara Hills,Other Road,Masab Tank,,,3,1,5,9,0.0,0.0,2.0,2
+47,Jubilee Hills,Jubilee Hills,Other Road,(Jubilee Hills Check Post) Jubilee Hills Check Post to chiranjeevi Blood Bank,,,3,6,1,10,1.0,1.0,0.0,2
+48,Jubilee Hills,Banjara Hills,Other Road,(KBR Park) Park hyatt Hotel to Basavatarakam Hospital,,,4,1,0,5,3.0,0.0,,3
+49,Jubilee Hills,Banjara Hills,Other Road,"(TV 9 Office, Rd. No. 3) Indian Oil Petrol Pump to Mountain Bakery",,,1,2,2,5,2.0,1.0,1.0,4

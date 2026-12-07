@@ -1,0 +1,54 @@
+sl_no,zone,police_station,road_no,location_name,total_accidents,total_fatalities,latitude,longitude,coordinate_source,verification,latitude_check,longitude_check
+1,Secunderabad,Domalguda,NH - 44 (Nagpur to Hyderabad),"(CHILDREN PARK, TANKBUND) Alluri Seetharamaju Statue to Komaram Bheem Statue)",8,4,17.42026029,78.48353864,Google Maps,Verified,OK,OK
+2,Secunderabad,Domalguda,,"(OLD LOVE / BADE MIYA KABAB, UPPER TANKBUND) Yellama Temple to Maqboom Mohiuddin Statue",6,6,17.41595055,78.48076156,Google Maps,Verified,OK,OK
+3,Secunderabad,Domalguda,,"(LEPAKSHI, UPPER TANKBUND) Pooja Stall to Bade Miya Kabab",5,4,17.41188055,78.4873281,Google Maps,Verified,OK,OK
+4,Rajendranagar,Kamathipura,NH - 44 (Hyderabad to Bangalore),(PURANAPOOL SHAMSHANGAHT) Puranapool X Road to Bhadurpura X Road,8,7,17.36881851,78.45791994,Google Maps,Verified,OK,OK
+5,Rajendranagar,Bahadurpura,,(ZOO PARK / TADBUN X ROADS) Bahadurpura X Road to Zoo Park,10,10,17.35329455,78.45349288,Google Maps,Verified,OK,OK
+6,Rajendranagar,Rajendranagar,,(BUDVEL RAILWAY STATION ROAD) Budvel Railway Station Road to Starting point of AG College Flyover on NH-44,9,8,17.31115552,78.42315137,Google Maps,Verified,OK,OK
+7,Shamshabad,RGIA,NH - 44 (Hyderabad to Bangalore),(Gaganpahad) Gaganpahad Metro Chas & Carry to AKR Bar,15,15,17.29422019,78.41712316,Google Maps,Verified,OK,OK
+8,Shamshabad,RGIA,,"(Satamrai) Sri Ramachandra Temple, Shamshabad to RR Convention, Satamrai",8,7,17.28111029,78.41069934,Google Maps,Verified,OK,OK
+9,Shamshabad,RGIA,,"(Simplex) Helios Stone - Imported marble - Exotics to ABC Spacery, Satamrai, Shamshabad",6,5,17.27560609,78.40249402,Google Maps,Verified,OK,OK
+10,Shamshabad,RGIA,,"(Shamshabad) MRO Office Kaman, Shamshabad to Begum's India Garden Function hall",21,21,17.2649952,78.39291559,Google Maps,Verified,OK,OK
+11,Shamshabad,RGIA,,"(Thondupally) Indiana Bakery to Masjid E Noori, Shamshabad",13,0,17.26690142,78.39403309,Google Maps,Verified,OK,OK
+12,Jubilee Hills,SR Nagar,,(ESI HOSPITAL / ERRAGADDA) ESI Metro Station to Gokul Theatre,14,6,17.45486413,78.43436074,Google Maps,Verified,OK,OK
+13,Jubilee Hills,SR Nagar,,(MAITRIVANAM JUNCTION) Maitrivanam Junction to Umesh chandra Statue,5,2,17.44007612,78.44251114,Google Maps,Verified,OK,OK
+14,Jubilee Hills,Sanathnagar,NH - 65 (Pune to Hyderabad),(Moosapet) From Super Gas Auto LPG to Metro Piller no. A960 of Sanathnagar,5,4,17.45862097,78.43294692,Google Maps,Verified,OK,OK
+15,Jubilee Hills,Sanathnagar,,"(Bharathnagar) Metro Piller no. A901 to A914, Sanathnagar, Hyderabad",5,5,17.46873427,78.42830217,Google Maps,Verified,OK,OK
+16,Khairathabad,Khairathabad,,"OLD PS SAIFABAD TO GLOBAL HOSPITAL, LAKDIKAPOOL",8,5,17.40481035,78.46406868,Google Maps,Verified,OK,OK
+17,Golconda,Begum Bazar,NH - 65 (Hyderabad to Vijaywada),(MJ Market) MJ Market to Gandhi Bhavan Road,7,3,17.38533252,78.47347758,Google Maps,Verified,OK,OK
+18,Golconda,Afzalgunj,,(Afzalgunj T Junction) AFZALGUNJ T JUNCTION to Shivaji Bridge,5,4,17.37494498,78.48107507,Google Maps,Verified,OK,OK
+19,Golconda,Afzalgunj,,"(CBS, Gowliguda) Shivaji Bridge Signal to CBS, GOWLIGUDA",5,3,17.37714678,78.48152175,Google Maps,Verified,OK,OK
+20,Golconda,Afzalgunj,,(Chaderghat X Road) CHADERGHAT X ROAD to SAI BABA TEMPLE,5,2,17.38006828,78.49171293,Google Maps,Verified,OK,OK
+21,Charminar,Chaderghat,,(NALGONDA X ROAD) Nalgonda X Road to Malakpet RUB,6,6,17.37574643,78.49731027,Google Maps,Verified,OK,OK
+22,Charminar,Chaderghat,,(MALAKPET GUNJ / CHERMAS) Malakpet Gunj to PVR Mall,11,10,17.3728914,78.50657817,Google Maps,Verified,OK,OK
+23,Charminar,Malakpet,,(MOOSARAMBAGH X ROAD) Moon Bean bar to Captial Hotel,7,6,17.36964944,78.51558749,Google Maps,Verified,OK,OK
+24,Charminar,Malakpet,,(VAIBHAV BUS STOP / DILSUKH NAGAR) Vibhav Bus Stop to Karthika Hospital,5,4,17.37070198,78.52299616,Google Maps,Verified,OK,OK
+25,Rajendranagar,Chandrayangutta,NH- 765 (Chandrayangutta to Srisailam),(MBNR X ROAD / KESHAVGIRI T JN.) MBNR to Bandalaguda X Road,8,4,17.36184957,78.38628499,Google Maps,Verified,OK,OK
+26,Golconda,Langer House,NH - 163 (Vikrabad to Hyderabad),(Bapughat) BAPUGHAT to Tippu Khan Signal,8,8,17.37315841,78.40916043,Google Maps,Verified,OK,OK
+27,Rajendranagar,Rajendranagar,Other Road,"(PVNR Pillar No. 168 to 184) Cinepolis (Upparapally), Royal Colony, Rambagh Colony",5,4,17.35399269,78.42042161,Google Maps,Verified,OK,OK
+28,Rajendranagar,Rajendranagar,Other Road,"(PVNR Pillar No. 138 to 156 ) (Cross road, Hyderguda, Rajendranagar)",6,6,17.35937797,78.42607012,Google Maps,Verified,OK,OK
+29,Rajendranagar,Mailardevpally,Other Road,(Durga Nagar X Road ) Mailardevpally wines to Durganagar X road,5,5,17.31435798,78.44406295,Google Maps,Verified,OK,OK
+30,Rajendranagar,Mailardevpally,Other Road,(Mehfil Hotel to Prime function hall),7,7,17.3164315,78.45255167,Google Maps,Verified,OK,OK
+31,Rajendranagar,Chandrayangutta,Other Road,(Bandlaguda X Road) Bandlaguda PS to Highway Restaurent,17,13,17.3180206,78.46599142,Google Maps,Verified,OK,OK
+32,Rajendranagar,Chandrayangutta,Other Road,"(Omer Hotel, Baba Nagar) Omer Hotel to Poolbagh",9,5,17.32950915,78.49069047,Google Maps,Verified,OK,OK
+33,Golconda,Golconda,Other Road,(Ramdevguda Signal) ( Sarvatra sports Complex to Ayurvedic Hospital,8,6,17.37543966,78.39601173,Google Maps,Verified,OK,OK
+34,Golconda,Langer House,Other Road,(Laxmi Nagar) ( Pillar No. 65 Gudimalkapur Pelicon Signal to Mytri Hospital Crystal building),5,3,17.38864902,78.42984362,Google Maps,Verified,OK,OK
+35,Golconda,Langer House,Other Road,"Pillar No. 100 to 116, Mogal ka Naala",9,6,17.37897259,78.43269176,Google Maps,Verified,OK,OK
+36,Golconda,Langer House,Other Road,(Langer House Dargah / Military Hospital) (Langer House Dargah to Panchakhana Masjid near Military Hospital),6,5,17.372137,78.404968,Google Maps,Verified,OK,OK
+37,Secunderabad,Mahankali,Other Road,Plaza X Road near Parade Ground (Plaz to SBI X Road),5,2,17.44322768,78.49587016,Google Maps,Verified,OK,OK
+38,Secunderabad,Nallakunta,Other Road,Vidaya Nagar X Road (Vidya Nagar X Road to Papaji Dhaba),8,4,17.40503135,78.51525071,Google Maps,Verified,OK,OK
+39,Secunderabad,Nallakunta,Other Road,Tilak Nagar RUB Fever Hospital to wards Bhatukamma kunta Signal),7,2,17.39381959,78.51158993,Google Maps,Verified,OK,OK
+40,Secunderabad,O U Sity,Other Road,Habsiguda X Road ( Street No. 8 to Habsiguda Fire Station,17,12,17.41917,78.54111,Google Maps,Verified,OK,OK
+41,Secunderabad,O U Sity,Other Road,Tarnaka X Road (Tarnaka X Road to habsiguda Fire Station),15,10,17.42694,78.53111,Google Maps,Verified,OK,OK
+42,Secunderabad,Lallaguda,Other Road,Mettuguda X Road (Mettuguda metro Station to Alugadda Bavi X Road),8,6,17.43639,78.51889,Google Maps,Verified,OK,OK
+43,Secunderabad,OU Sity,Other Road,Adikmet (Non Teaching Function Hall OU to Ramalayam),6,5,17.40669,78.51747,Google Maps,Verified,OK,OK
+44,Khairathabad,Sultan Bazar,Other Road,( Womens College) Andhra Bank Koti to DMHS Signal,5,3,17.38549,78.4854,Google Maps,Verified,OK,OK
+45,Charminar,Santosh Nagar,Other Road,(Pisalbanda X Road) Pisalbanda X road to Owais Hospital,8,5,17.34172951,78.50414041,Google Maps,Verified,OK,OK
+46,Jubilee Hills,Banjara Hills,Other Road,Masab Tank,9,2,17.402962,78.450754,Google Maps,Verified,OK,OK
+47,Jubilee Hills,Jubilee Hills,Other Road,(Jubilee Hills Check Post) Jubilee Hills Check Post to chiranjeevi Blood Bank,10,2,17.427891,78.416909,Google Maps,Verified,OK,OK
+48,Jubilee Hills,Banjara Hills,Other Road,(KBR Park) Park hyatt Hotel to Basavatarakam Hospital,5,3,17.42472,78.43401,Google Maps,Verified,OK,OK
+49,Jubilee Hills,Banjara Hills,Other Road,"(TV 9 Office, Rd. No. 3) Indian Oil Petrol Pump to Mountain Bakery",5,4,17.42668469,78.43909171,Google Maps,Verified,OK,OK
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,398,279,,,,,,

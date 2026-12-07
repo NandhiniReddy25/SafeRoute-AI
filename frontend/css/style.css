@@ -1,0 +1,1490 @@
+/* ============================================================
+   SAFEROUTE AI
+   GOOGLE MAPS STYLE UI
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f5;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ============================================================
+   SPLASH SCREEN
+   ============================================================ */
+
+#splashScreen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #0f172a;
+    color: white;
+
+    z-index: 99999;
+
+    transition: opacity 0.3s ease;
+}
+
+#splashScreen.hidden {
+    display: none !important;
+}
+
+.splash-content {
+    text-align: center;
+}
+
+.splash-content h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.splash-content p {
+    font-size: 18px;
+    opacity: 0.8;
+}
+/* ============================================================
+   LOGIN
+   ============================================================ */
+
+.login-screen {
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8f9fa;
+}
+
+.login-card {
+    width: 380px;
+
+    padding: 42px 35px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.12);
+
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.login-card h1 {
+    font-size: 28px;
+    color: #202124;
+}
+
+.login-subtitle {
+    color: #70757a;
+    margin-top: 8px;
+    margin-bottom: 30px;
+}
+
+.google-button {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+
+    background: white;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    font-size: 15px;
+
+    transition: 0.2s;
+}
+
+.google-button:hover {
+    background: #f8f9fa;
+
+    box-shadow:
+        0 2px 7px rgba(0, 0, 0, 0.12);
+}
+
+.google-icon {
+    color: #4285f4;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.login-status {
+    margin-top: 15px;
+    color: #d93025;
+    font-size: 13px;
+}
+
+.login-info {
+    margin-top: 25px;
+    color: #80868b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   MAIN APPLICATION
+   ============================================================ */
+
+.app-screen {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ============================================================
+   GOOGLE MAPS STYLE TOP SEARCH
+   ============================================================ */
+
+.top-search {
+    position: absolute;
+
+    z-index: 2000;
+
+    top: 14px;
+    left: 14px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+/* Main search-like SafeRoute box */
+
+.brand-small {
+    width: 350px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 18px;
+
+    background: white;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.25);
+
+    color: #202124;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* Logo */
+
+.brand-small::first-letter {
+    font-size: 19px;
+}
+
+.brand-small span {
+    margin-left: 8px;
+}
+
+
+/* Menu button */
+
+.top-button {
+    width: 48px;
+    height: 48px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.25);
+
+    cursor: pointer;
+
+    font-size: 22px;
+
+    color: #3c4043;
+
+    transition: 0.2s;
+}
+
+.top-button:hover {
+    background: #f1f3f4;
+}
+
+
+/* Logout / profile style button */
+
+#logoutButton {
+    position: fixed;
+
+    top: 14px;
+    right: 16px;
+
+    z-index: 2100;
+
+    font-size: 19px;
+}
+
+.hidden-screen {
+    display: none !important;
+}
+/* ============================================================
+   MAP CONTROLS
+   ============================================================ */
+
+.map-controls {
+    position: absolute;
+
+    z-index: 1500;
+
+    right: 18px;
+    bottom: 105px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.map-control {
+    width: 46px;
+    height: 46px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.25);
+
+    cursor: pointer;
+
+    color: #3c4043;
+
+    font-size: 22px;
+
+    transition: 0.2s;
+}
+
+.map-control:hover {
+    background: #f1f3f4;
+}
+
+
+/* ============================================================
+   DIRECTIONS PANEL
+   ============================================================ */
+
+.directions-panel {
+    position: absolute;
+
+    z-index: 1800;
+
+    top: 78px;
+    left: 14px;
+
+    width: 390px;
+
+    padding: 18px;
+
+    background: white;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Header */
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+}
+
+.panel-header h2 {
+    font-size: 20px;
+    color: #202124;
+}
+
+.panel-header button {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    color: #5f6368;
+}
+
+.panel-header button:hover {
+    background: #f1f3f4;
+}
+
+
+/* Inputs */
+
+.direction-input-row {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 3px 12px;
+
+    margin-bottom: 8px;
+
+    background: #f1f3f4;
+
+    border-radius: 7px;
+
+    border: 1px solid transparent;
+}
+
+.direction-input-row:focus-within {
+    background: white;
+
+    border-color: #4285f4;
+}
+
+.direction-input-row input {
+    width: 100%;
+
+    padding: 11px 5px;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    font-size: 14px;
+
+    color: #202124;
+}
+
+.input-dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+.start-dot {
+    background: #4285f4;
+}
+
+.destination-dot {
+    background: #ea4335;
+}
+
+
+/* Current location */
+
+.location-button {
+    width: 100%;
+
+    margin-bottom: 10px;
+
+    padding: 10px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #f8f9fa;
+
+    color: #188038;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    text-align: left;
+}
+
+.location-button:hover {
+    background: #e6f4ea;
+}
+
+
+/* Find routes */
+
+.route-button {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #1a73e8;
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+.route-button:hover {
+    background: #1769d1;
+}
+
+.location-status,
+.route-status {
+    margin-top: 8px;
+
+    color: #5f6368;
+
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   ROUTE RESULT CARDS
+   ============================================================ */
+
+.route-results,
+.route-results-panel {
+    position: absolute;
+
+    z-index: 1600;
+
+    left: 14px;
+    bottom: 22px;
+
+    width: 390px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+/* Route cards */
+
+.route-card {
+    background: white;
+
+    border-radius: 10px;
+
+    padding: 14px 16px;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.22);
+}
+/* Selected route */
+
+.route-card.selectable {
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        border 0.15s ease;
+}
+
+.route-card.selectable:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.route-card.selected-route {
+    border: 3px solid #1a73e8;
+
+    box-shadow:
+        0 4px 16px rgba(26, 115, 232, 0.30);
+}
+
+.route-card.selected-route::after {
+    content: "✓ Selected";
+
+    display: block;
+
+    margin-top: 10px;
+
+    padding: 5px 8px;
+
+    background: #e8f0fe;
+
+    border-radius: 6px;
+
+    color: #1967d2;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-align: center;
+}
+
+.route-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.route-label {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.blue-label {
+    color: #4285f4;
+}
+
+.green-label {
+    color: #188038;
+}
+
+.route-card h3 {
+    margin-top: 4px;
+
+    font-size: 21px;
+
+    color: #202124;
+}
+
+.route-card p {
+    margin-top: 2px;
+
+    font-size: 13px;
+
+    color: #5f6368;
+}
+
+
+/* Risk */
+
+.risk-box {
+    width: 72px;
+
+    padding: 7px;
+
+    border-radius: 8px;
+
+    text-align: center;
+}
+
+.risk-box span {
+    display: block;
+
+    font-size: 10px;
+
+    color: #5f6368;
+}
+
+.risk-box strong {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 18px;
+}
+
+.blue-risk {
+    background: #e8f0fe;
+    color: #1967d2;
+}
+
+.green-risk {
+    background: #e6f4ea;
+    color: #188038;
+}
+
+
+/* Recommendation */
+
+.recommendation-box {
+    padding: 12px 14px;
+
+    background: white;
+
+    border-radius: 9px;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.22);
+
+    color: #3c4043;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   LIVE RISK
+   ============================================================ */
+
+.live-risk-panel {
+    position: absolute;
+
+    z-index: 1600;
+
+    top: 80px;
+    right: 18px;
+
+    width: 190px;
+
+    padding: 14px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.22);
+}
+
+.live-title {
+    color: #5f6368;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.live-risk-value {
+    margin-top: 4px;
+
+    font-size: 27px;
+    font-weight: 700;
+
+    color: #202124;
+}
+
+.live-risk-value span:last-child {
+    font-size: 12px;
+
+    color: #5f6368;
+}
+
+.live-risk-level {
+    margin-top: 3px;
+
+    font-weight: 700;
+}
+
+.live-road {
+    margin-top: 5px;
+
+    color: #5f6368;
+
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   MAP LEGEND
+   ============================================================ */
+
+.map-legend {
+    position: absolute;
+
+    z-index: 1500;
+
+    top: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 8px 13px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.20);
+
+    color: #3c4043;
+
+    font-size: 11px;
+}
+
+.map-legend div {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.legend-line {
+    width: 24px;
+    height: 4px;
+
+    border-radius: 5px;
+}
+
+.blue-line {
+    background: #4285f4;
+}
+
+.green-line {
+    background: #34a853;
+}
+
+
+/* ============================================================
+   LEAFLET OVERRIDES
+   ============================================================ */
+
+.leaflet-control-attribution {
+    font-size: 9px !important;
+}
+
+.leaflet-control-zoom {
+    display: none !important;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 10px;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .top-search {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+    }
+
+    .brand-small {
+        width: calc(100vw - 125px);
+        height: 48px;
+    }
+
+    .top-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    #logoutButton {
+        top: 10px;
+        right: 10px;
+    }
+
+    .directions-panel {
+        top: 66px;
+
+        left: 10px;
+        right: 10px;
+
+        width: auto;
+    }
+
+    .route-results {
+        left: 10px;
+        right: 10px;
+
+        width: auto;
+
+        bottom: 10px;
+    }
+
+    .live-risk-panel {
+        top: 120px;
+
+        right: 10px;
+
+        width: 160px;
+    }
+
+    .map-legend {
+        top: 70px;
+    }
+
+    .map-controls {
+        right: 10px;
+        bottom: 80px;
+    }
+
+    .brand-small span {
+        display: inline;
+    }
+}
+/* ============================================================
+   GOOGLE MAPS STYLE HOME SEARCH
+   ============================================================ */
+
+.maps-search-bar {
+    position: absolute;
+
+    z-index: 1500;
+
+    top: 16px;
+    left: 18px;
+
+    width: 430px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.search-menu-button {
+    width: 52px;
+    height: 52px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.20);
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+
+.destination-search-wrapper {
+    position: relative;
+
+    flex: 1;
+
+    height: 52px;
+
+    background: white;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.20);
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+.search-icon {
+    font-size: 25px;
+
+    color: #555;
+
+    margin-left: 18px;
+
+    margin-right: 10px;
+}
+
+
+#mapDestinationInput {
+    flex: 1;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    font-size: 16px;
+
+    padding-right: 42px;
+}
+
+
+.clear-search-button {
+    position: absolute;
+
+    right: 12px;
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f1f3f4;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   START LOCATION PANEL
+   ============================================================ */
+
+.start-location-panel {
+    position: absolute;
+
+    z-index: 1600;
+
+    top: 82px;
+    left: 18px;
+
+    width: 430px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,0.22);
+}
+
+
+.start-panel-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+
+.back-button {
+    width: 38px;
+    height: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f5f5f5;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+
+.start-panel-title {
+    font-size: 18px;
+
+    font-weight: 600;
+}
+
+
+.start-panel-subtitle {
+    color: #777;
+
+    font-size: 12px;
+
+    margin-top: 3px;
+}
+
+
+.start-location-input-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+    padding: 5px 12px;
+}
+
+
+.start-location-input-row input {
+    flex: 1;
+
+    border: none;
+
+    outline: none;
+
+    padding: 11px;
+
+    font-size: 14px;
+}
+
+
+.start-search-dot {
+    color: #4285f4;
+
+    font-size: 14px;
+}
+
+
+.current-location-option {
+    width: 100%;
+
+    border: none;
+
+    background: #f1f8e9;
+
+    color: #2e7d32;
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    margin-top: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+
+.current-location-icon {
+    font-size: 20px;
+}
+
+
+.find-route-button {
+    width: 100%;
+
+    margin-top: 12px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #1a73e8;
+
+    color: white;
+
+    padding: 14px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.find-route-button:hover {
+    background: #1557b0;
+}
+
+
+/* ============================================================
+   DRIVE BUTTON
+   ============================================================ */
+
+.drive-button {
+    width: 100%;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #1a73e8;
+
+    color: white;
+
+    padding: 14px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,0.18);
+}
+
+
+.drive-button:hover {
+    background: #1557b0;
+}
+
+
+/* ============================================================
+   DRIVING MODE
+   ============================================================ */
+
+.driving-panel {
+    position: absolute;
+
+    z-index: 1700;
+
+    top: 15px;
+    left: 18px;
+
+    width: 430px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 20px rgba(0,0,0,0.22);
+
+    overflow: hidden;
+}
+
+
+.driving-top {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+}
+
+
+.driving-back-button {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f1f3f4;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+
+.driving-title {
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+
+.driving-road-name {
+    color: #777;
+
+    font-size: 12px;
+
+    margin-top: 2px;
+}
+
+
+.driving-main-info {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr 1fr;
+
+    gap: 10px;
+
+    padding: 15px;
+
+    border-top: 1px solid #eee;
+}
+
+
+.remaining-distance {
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+
+.driving-eta {
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+
+.remaining-label {
+    color: #777;
+
+    font-size: 11px;
+
+    margin-top: 3px;
+}
+
+
+.driving-risk-box {
+    text-align: center;
+
+    border-radius: 10px;
+
+    padding: 8px;
+
+    background: #e8f5e9;
+}
+
+
+.driving-risk-label {
+    font-size: 9px;
+
+    color: #666;
+}
+
+
+.driving-risk-score {
+    font-size: 20px;
+
+    font-weight: bold;
+
+    color: #2e7d32;
+}
+
+
+.driving-risk-level {
+    font-size: 10px;
+
+    font-weight: bold;
+
+    color: #2e7d32;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .maps-search-bar {
+        left: 10px;
+        right: 10px;
+
+        width: auto;
+    }
+
+    .start-location-panel {
+        left: 10px;
+        right: 10px;
+
+        width: auto;
+    }
+
+    .driving-panel {
+        left: 10px;
+        right: 10px;
+
+        width: auto;
+    }
+
+}
+/* ============================================================
+   LOCATION SEARCH SUGGESTIONS
+   ============================================================ */
+
+.search-suggestions {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 280px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.suggestion-item {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background: #f5f5f5;
+}
+
+.suggestion-icon {
+    flex: 0 0 auto;
+    font-size: 18px;
+}
+
+.suggestion-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.suggestion-text strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.suggestion-text span {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.3;
+}
+/* =========================================
+   ROUTE SAFETY EXPLANATION
+   ========================================= */
+
+.route-safety-explanation {
+    margin: 12px 0;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-left: 5px solid #16a34a;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.route-safety-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.route-safety-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.route-safety-icon {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.route-safety-main strong {
+    color: #111827;
+    font-size: 14px;
+}
+
+.route-safety-score {
+    margin-top: 5px;
+    color: #4b5563;
+    font-size: 13px;
+}
+
+.route-safety-score strong {
+    color: #111827;
+}
+
+.route-safety-message {
+    margin-top: 12px;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.route-safety-distance {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+    color: #6b7280;
+    font-size: 12px;
+}

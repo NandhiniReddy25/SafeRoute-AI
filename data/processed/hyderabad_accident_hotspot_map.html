@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a928b0f4e1e8f52bba0b1146be8189dc {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+
+<div style="
+position: fixed;
+bottom: 40px;
+left: 40px;
+width: 180px;
+height: 125px;
+background-color: white;
+border:2px solid grey;
+z-index:9999;
+font-size:14px;
+padding:10px;
+">
+
+<b>Accident Risk Level</b>
+
+<br><br>
+
+<span style="
+background:red;
+color:white;
+padding:4px 8px;
+">
+HIGH
+</span>
+
+<br><br>
+
+<span style="
+background:orange;
+color:black;
+padding:4px 8px;
+">
+MEDIUM
+</span>
+
+<br><br>
+
+<span style="
+background:green;
+color:white;
+padding:4px 8px;
+">
+LOW
+</span>
+
+</div>
+
+    
+            <div class="folium-map" id="map_a928b0f4e1e8f52bba0b1146be8189dc" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a928b0f4e1e8f52bba0b1146be8189dc = L.map(
+                "map_a928b0f4e1e8f52bba0b1146be8189dc",
+                {
+                    center: [17.385, 78.4867],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_eba0e9969a11393e32e67414fbbc03b0 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_eba0e9969a11393e32e67414fbbc03b0.addTo(map_a928b0f4e1e8f52bba0b1146be8189dc);
+        
+    
+            var marker_cluster_f2dc15f30fcc42127acde1bbd01403e5 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_51997cf04c2757515466249e5a690e24 = L.marker(
+                [17.356903, 78.4514929],
+                {
+}
+            ).addTo(marker_cluster_f2dc15f30fcc42127acde1bbd01403e5);
+        
+    
+            var icon_832d8abae3fb3238772427c6e8f43dc1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a060587dc6c2399fb70ded4997fe3944 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9240e3e9c55243ce851c12f05c2ca62e = $(`<div id="html_9240e3e9c55243ce851c12f05c2ca62e" style="width: 100.0%; height: 100.0%;">     <div style="width:300px">          <h3>🚨 Accident Black Spot</h3>          <b>Location:</b><br>         (ZOO PARK / TADBUN X ROADS) Bahadurpura X Road to Zoo Park          <br><br>          <b>Zone:</b>         Rajendranagar          <br>          <b>Police Station:</b>         Bahadurpura          <hr>          <b>Risk Level:</b>         HIGH          <br><br>          <b>Total Accidents:</b>         10          <br>          <b>Total Fatalities:</b>         10          <hr>          <b>Accidents by Year</b>          <br>         2023: 3          <br>         2024: 2          <br>         2025: 5      </div>     </div>`)[0];
+                popup_a060587dc6c2399fb70ded4997fe3944.setContent(html_9240e3e9c55243ce851c12f05c2ca62e);
+            
+        
+
+        marker_51997cf04c2757515466249e5a690e24.bindPopup(popup_a060587dc6c2399fb70ded4997fe3944)
+        ;
+
+        
+    
+    
+            marker_51997cf04c2757515466249e5a690e24.bindTooltip(
+                `<div>
+                     HIGH Risk - (ZOO PARK / TADBUN X ROADS) Bahadurpura X Road to Zoo Park
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_51997cf04c2757515466249e5a690e24.setIcon(icon_832d8abae3fb3238772427c6e8f43dc1);
+            
+    
+            var marker_3f2bac048ca98b48e8b26d136a1f27c6 = L.marker(
+                [17.4319117, 78.5519321],
+                {
+}
+            ).addTo(marker_cluster_f2dc15f30fcc42127acde1bbd01403e5);
+        
+    
+            var icon_10159e2c58432e41b2bd2762599c7085 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_64d9e4e1e3fc4c1ab643449fae879ae7 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e4013cf7bfb9f82a4f567adb8064c5d6 = $(`<div id="html_e4013cf7bfb9f82a4f567adb8064c5d6" style="width: 100.0%; height: 100.0%;">     <div style="width:300px">          <h3>🚨 Accident Black Spot</h3>          <b>Location:</b><br>         (ESI HOSPITAL / ERRAGADDA) ESI Metro Station to Gokul Theatre          <br><br>          <b>Zone:</b>         Jubilee Hills          <br>          <b>Police Station:</b>         SR Nagar          <hr>          <b>Risk Level:</b>         MEDIUM          <br><br>          <b>Total Accidents:</b>         14          <br>          <b>Total Fatalities:</b>         6          <hr>          <b>Accidents by Year</b>          <br>         2023: 1          <br>         2024: 4          <br>         2025: 9      </div>     </div>`)[0];
+                popup_64d9e4e1e3fc4c1ab643449fae879ae7.setContent(html_e4013cf7bfb9f82a4f567adb8064c5d6);
+            
+        
+
+        marker_3f2bac048ca98b48e8b26d136a1f27c6.bindPopup(popup_64d9e4e1e3fc4c1ab643449fae879ae7)
+        ;
+
+        
+    
+    
+            marker_3f2bac048ca98b48e8b26d136a1f27c6.bindTooltip(
+                `<div>
+                     MEDIUM Risk - (ESI HOSPITAL / ERRAGADDA) ESI Metro Station to Gokul Theatre
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3f2bac048ca98b48e8b26d136a1f27c6.setIcon(icon_10159e2c58432e41b2bd2762599c7085);
+            
+    
+            var marker_20b67a80a9096347a2496630dc29e0b0 = L.marker(
+                [17.4046178, 78.4644581],
+                {
+}
+            ).addTo(marker_cluster_f2dc15f30fcc42127acde1bbd01403e5);
+        
+    
+            var icon_087cb0b22800e3e0578e9cdbc1097e1c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3de0ff0120ac8083d56b0e0337774a94 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_bb98015d82460fb7a7cbba53f962fdcd = $(`<div id="html_bb98015d82460fb7a7cbba53f962fdcd" style="width: 100.0%; height: 100.0%;">     <div style="width:300px">          <h3>🚨 Accident Black Spot</h3>          <b>Location:</b><br>         OLD PS SAIFABAD TO GLOBAL HOSPITAL, LAKDIKAPOOL          <br><br>          <b>Zone:</b>         Khairathabad          <br>          <b>Police Station:</b>         Khairathabad          <hr>          <b>Risk Level:</b>         MEDIUM          <br><br>          <b>Total Accidents:</b>         8          <br>          <b>Total Fatalities:</b>         5          <hr>          <b>Accidents by Year</b>          <br>         2023: 4          <br>         2024: 2          <br>         2025: 2      </div>     </div>`)[0];
+                popup_3de0ff0120ac8083d56b0e0337774a94.setContent(html_bb98015d82460fb7a7cbba53f962fdcd);
+            
+        
+
+        marker_20b67a80a9096347a2496630dc29e0b0.bindPopup(popup_3de0ff0120ac8083d56b0e0337774a94)
+        ;
+
+        
+    
+    
+            marker_20b67a80a9096347a2496630dc29e0b0.bindTooltip(
+                `<div>
+                     MEDIUM Risk - OLD PS SAIFABAD TO GLOBAL HOSPITAL, LAKDIKAPOOL
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_20b67a80a9096347a2496630dc29e0b0.setIcon(icon_087cb0b22800e3e0578e9cdbc1097e1c);
+            
+    
+            var marker_94d608e436337d4b0523a8eed3bb0f97 = L.marker(
+                [17.3753647, 78.4985746],
+                {
+}
+            ).addTo(marker_cluster_f2dc15f30fcc42127acde1bbd01403e5);
+        
+    
+            var icon_3d425dae450454ff7e7dd5492a883392 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3459db9bec42cf2ff788edf9000b1272 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_809e974e68ed7b8bc3bf5016963052af = $(`<div id="html_809e974e68ed7b8bc3bf5016963052af" style="width: 100.0%; height: 100.0%;">     <div style="width:300px">          <h3>🚨 Accident Black Spot</h3>          <b>Location:</b><br>         (NALGONDA X ROAD) (Nalgonda X Road to Malakpet RUB)          <br><br>          <b>Zone:</b>         Charminar          <br>          <b>Police Station:</b>         Chaderghat          <hr>          <b>Risk Level:</b>         MEDIUM          <br><br>          <b>Total Accidents:</b>         6          <br>          <b>Total Fatalities:</b>         6          <hr>          <b>Accidents by Year</b>          <br>         2023: 1          <br>         2024: 3          <br>         2025: 2      </div>     </div>`)[0];
+                popup_3459db9bec42cf2ff788edf9000b1272.setContent(html_809e974e68ed7b8bc3bf5016963052af);
+            
+        
+
+        marker_94d608e436337d4b0523a8eed3bb0f97.bindPopup(popup_3459db9bec42cf2ff788edf9000b1272)
+        ;
+
+        
+    
+    
+            marker_94d608e436337d4b0523a8eed3bb0f97.bindTooltip(
+                `<div>
+                     MEDIUM Risk - (NALGONDA X ROAD) (Nalgonda X Road to Malakpet RUB)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_94d608e436337d4b0523a8eed3bb0f97.setIcon(icon_3d425dae450454ff7e7dd5492a883392);
+            
+    
+            var marker_c3dae92631407ec5bf12db24af7f4228 = L.marker(
+                [17.3746375, 78.5051827],
+                {
+}
+            ).addTo(marker_cluster_f2dc15f30fcc42127acde1bbd01403e5);
+        
+    
+            var icon_ac63a2937d34326378c5a0856c78e23f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_57952e4054e85ae602456961ea42b2a1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_718bc871d27ccda42192b5cc70507254 = $(`<div id="html_718bc871d27ccda42192b5cc70507254" style="width: 100.0%; height: 100.0%;">     <div style="width:300px">          <h3>🚨 Accident Black Spot</h3>          <b>Location:</b><br>         (MALAKPET GUNJ / CHERMAS) (Malakpet Gunj to PVR Mall          <br><br>          <b>Zone:</b>         Charminar          <br>          <b>Police Station:</b>         Chaderghat          <hr>          <b>Risk Level:</b>         HIGH          <br><br>          <b>Total Accidents:</b>         11          <br>          <b>Total Fatalities:</b>         10          <hr>          <b>Accidents by Year</b>          <br>         2023: 5          <br>         2024: 3          <br>         2025: 3      </div>     </div>`)[0];
+                popup_57952e4054e85ae602456961ea42b2a1.setContent(html_718bc871d27ccda42192b5cc70507254);
+            
+        
+
+        marker_c3dae92631407ec5bf12db24af7f4228.bindPopup(popup_57952e4054e85ae602456961ea42b2a1)
+        ;
+
+        
+    
+    
+            marker_c3dae92631407ec5bf12db24af7f4228.bindTooltip(
+                `<div>
+                     HIGH Risk - (MALAKPET GUNJ / CHERMAS) (Malakpet Gunj to PVR Mall
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c3dae92631407ec5bf12db24af7f4228.setIcon(icon_ac63a2937d34326378c5a0856c78e23f);
+            
+    
+            var marker_aa16def90a0b1a6e0f5fdcbf374e6900 = L.marker(
+                [17.307312, 78.4503271],
+                {
+}
+            ).addTo(marker_cluster_f2dc15f30fcc42127acde1bbd01403e5);
+        
+    
+            var icon_d247b270bd1c52fe92db9740d671154b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf064186e846d99371808c7a72175b39 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_11492caf6240710b44c89425a7dee7aa = $(`<div id="html_11492caf6240710b44c89425a7dee7aa" style="width: 100.0%; height: 100.0%;">     <div style="width:300px">          <h3>🚨 Accident Black Spot</h3>          <b>Location:</b><br>         Airport road / (Mehfil Hotel to Prime function hall)          <br><br>          <b>Zone:</b>         Rajendranagar          <br>          <b>Police Station:</b>         Mailardevpally          <hr>          <b>Risk Level:</b>         MEDIUM          <br><br>          <b>Total Accidents:</b>         7          <br>          <b>Total Fatalities:</b>         7          <hr>          <b>Accidents by Year</b>          <br>         2023: 2          <br>         2024: 3          <br>         2025: 2      </div>     </div>`)[0];
+                popup_cf064186e846d99371808c7a72175b39.setContent(html_11492caf6240710b44c89425a7dee7aa);
+            
+        
+
+        marker_aa16def90a0b1a6e0f5fdcbf374e6900.bindPopup(popup_cf064186e846d99371808c7a72175b39)
+        ;
+
+        
+    
+    
+            marker_aa16def90a0b1a6e0f5fdcbf374e6900.bindTooltip(
+                `<div>
+                     MEDIUM Risk - Airport road / (Mehfil Hotel to Prime function hall)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_aa16def90a0b1a6e0f5fdcbf374e6900.setIcon(icon_d247b270bd1c52fe92db9740d671154b);
+            
+    
+            var marker_d923d237138d7d6d613d4d352c0a5b5b = L.marker(
+                [17.4029622, 78.450754],
+                {
+}
+            ).addTo(marker_cluster_f2dc15f30fcc42127acde1bbd01403e5);
+        
+    
+            var icon_2236151dc8ce4c680e7d77d4c22fec2d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_770c958fc6303dfe9ae316b1bcf9aabd = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5cc41ac3ee8bc4871506d14a2e59d428 = $(`<div id="html_5cc41ac3ee8bc4871506d14a2e59d428" style="width: 100.0%; height: 100.0%;">     <div style="width:300px">          <h3>🚨 Accident Black Spot</h3>          <b>Location:</b><br>         Masab Tank          <br><br>          <b>Zone:</b>         Jubilee Hills          <br>          <b>Police Station:</b>         Banjara Hills          <hr>          <b>Risk Level:</b>         MEDIUM          <br><br>          <b>Total Accidents:</b>         9          <br>          <b>Total Fatalities:</b>         2          <hr>          <b>Accidents by Year</b>          <br>         2023: 3          <br>         2024: 1          <br>         2025: 5      </div>     </div>`)[0];
+                popup_770c958fc6303dfe9ae316b1bcf9aabd.setContent(html_5cc41ac3ee8bc4871506d14a2e59d428);
+            
+        
+
+        marker_d923d237138d7d6d613d4d352c0a5b5b.bindPopup(popup_770c958fc6303dfe9ae316b1bcf9aabd)
+        ;
+
+        
+    
+    
+            marker_d923d237138d7d6d613d4d352c0a5b5b.bindTooltip(
+                `<div>
+                     MEDIUM Risk - Masab Tank
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d923d237138d7d6d613d4d352c0a5b5b.setIcon(icon_2236151dc8ce4c680e7d77d4c22fec2d);
+            
+    
+            marker_cluster_f2dc15f30fcc42127acde1bbd01403e5.addTo(map_a928b0f4e1e8f52bba0b1146be8189dc);
+        
+    
+            var layer_control_4db161c5e74186205867fb5c336e19e5_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_eba0e9969a11393e32e67414fbbc03b0,
+                },
+                overlays :  {
+                    "Accident Black Spots" : marker_cluster_f2dc15f30fcc42127acde1bbd01403e5,
+                },
+            };
+            let layer_control_4db161c5e74186205867fb5c336e19e5 = L.control.layers(
+                layer_control_4db161c5e74186205867fb5c336e19e5_layers.base_layers,
+                layer_control_4db161c5e74186205867fb5c336e19e5_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_a928b0f4e1e8f52bba0b1146be8189dc);
+
+        
+</script>
+</html>

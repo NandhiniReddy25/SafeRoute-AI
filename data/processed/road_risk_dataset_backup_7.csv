@@ -1,0 +1,8 @@
+sl_no,location_name,predicted_accidents_2025,predicted_risk_score,predicted_risk_level,road_name,highway_type,road_length_m,road_risk_score,road_risk_level,road_type_risk_factor,combined_risk_score,combined_risk_level
+12,(ESI HOSPITAL / ERRAGADDA) ESI Metro Station to Gokul Theatre,6.02,87.44,HIGH,Unknown,residential,40.1288974708424,87.44,HIGH,0.5,79.95,HIGH
+46,Masab Tank,4.48,65.08,HIGH,Chacha Nehru Park Road,residential,154.88947709930076,65.08,MEDIUM,0.5,62.06,MEDIUM
+5,(ZOO PARK / TADBUN X ROADS) Bahadurpura X Road to Zoo Park,3.96,57.57,MEDIUM,Zoo Park Main Road,secondary,139.36151639531943,57.57,MEDIUM,0.75,61.06,MEDIUM
+22,(MALAKPET GUNJ / CHERMAS) (Malakpet Gunj to PVR Mall,3.01,43.7,MEDIUM,malakpet gunj road,residential,180.50487370768465,43.7,MEDIUM,0.5,44.96,MEDIUM
+21,(NALGONDA X ROAD) (Nalgonda X Road to Malakpet RUB),1.92,27.84,LOW,Sir Louis Flyover,primary,623.0093906383055,27.84,LOW,0.85,39.27,LOW
+16,"OLD PS SAIFABAD TO GLOBAL HOSPITAL, LAKDIKAPOOL",1.27,18.43,LOW,Lakdikapul Road,trunk,29.518609123007742,18.43,LOW,0.95,33.74,LOW
+30,Airport road / (Mehfil Hotel to Prime function hall),1.38,20.1,LOW,Airport Road,secondary,259.314644115358,20.1,LOW,0.75,31.08,LOW

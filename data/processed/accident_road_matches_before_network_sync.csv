@@ -1,0 +1,50 @@
+sl_no,zone,police_station,location_name,latitude,longitude,total_accidents,total_fatalities,road_node_u,road_node_v,road_edge_key,road_name,highway_type,maxspeed,road_length_m
+1,Secunderabad,Domalguda,"(CHILDREN PARK, TANKBUND) Alluri Seetharamaju Statue to Komaram Bheem Statue)",17.42026029,78.48353864,8,4,12294255225,289895020,0,Unknown,trunk,60,1699.7318204999247
+2,Secunderabad,Domalguda,"(OLD LOVE / BADE MIYA KABAB, UPPER TANKBUND) Yellama Temple to Maqboom Mohiuddin Statue",17.41595055,78.48076156,6,6,6372012793,6372012806,0,Lower Tank Bund Road,secondary,60,723.4598380793803
+3,Secunderabad,Domalguda,"(LEPAKSHI, UPPER TANKBUND) Pooja Stall to Bade Miya Kabab",17.41188055,78.4873281,5,4,9834967966,6373312223,0,Unknown,residential,Unknown,134.91682346366423
+4,Rajendranagar,Kamathipura,(PURANAPOOL SHAMSHANGAHT) Puranapool X Road to Bhadurpura X Road,17.36881851,78.45791994,8,7,11038529353,11521221482,0,Unknown,secondary,60,39.5876761133295
+5,Rajendranagar,Bahadurpura,(ZOO PARK / TADBUN X ROADS) Bahadurpura X Road to Zoo Park,17.35329455,78.45349288,10,10,9780603705,2180797330,0,Flyover,trunk,60,791.1371502188632
+6,Rajendranagar,Rajendranagar,(BUDVEL RAILWAY STATION ROAD) Budvel Railway Station Road to Starting point of AG College Flyover on NH-44,17.31115552,78.42315137,9,8,3550386017,3550386756,0,Unknown,tertiary,Unknown,391.6822790189931
+7,Shamshabad,RGIA,(Gaganpahad) Gaganpahad Metro Chas & Carry to AKR Bar,17.29422019,78.41712316,15,15,12311833751,11462452416,0,Unknown,trunk,60,13.01574363565149
+8,Shamshabad,RGIA,"(Satamrai) Sri Ramachandra Temple, Shamshabad to RR Convention, Satamrai",17.28111029,78.41069934,8,7,12311833751,11462452416,0,Unknown,trunk,60,13.01574363565149
+9,Shamshabad,RGIA,"(Simplex) Helios Stone - Imported marble - Exotics to ABC Spacery, Satamrai, Shamshabad",17.27560609,78.40249402,6,5,3602412553,4201535307,0,Unknown,residential,Unknown,54.31061142114317
+10,Shamshabad,RGIA,"(Shamshabad) MRO Office Kaman, Shamshabad to Begum's India Garden Function hall",17.2649952,78.39291559,21,21,3602412575,3602412584,0,Unknown,residential,Unknown,54.87915586473463
+11,Shamshabad,RGIA,"(Thondupally) Indiana Bakery to Masjid E Noori, Shamshabad",17.26690142,78.39403309,13,0,3602412575,3602412584,0,Unknown,residential,Unknown,54.87915586473463
+12,Jubilee Hills,SR Nagar,(ESI HOSPITAL / ERRAGADDA) ESI Metro Station to Gokul Theatre,17.45486413,78.43436074,14,6,1746903627,1746905283,0,Mumbai Highway,trunk,60,49.95521137340501
+13,Jubilee Hills,SR Nagar,(MAITRIVANAM JUNCTION) Maitrivanam Junction to Umesh chandra Statue,17.44007612,78.44251114,5,2,332546283,1337406680,0,Sanjeeva Reddy Nagar Main Road,trunk,60,221.62417387165834
+14,Jubilee Hills,Sanathnagar,(Moosapet) From Super Gas Auto LPG to Metro Piller no. A960 of Sanathnagar,17.45862097,78.43294692,5,4,1752690559,6518234205,0,Sanath Nagar Road,trunk,60,75.87410346853665
+15,Jubilee Hills,Sanathnagar,"(Bharathnagar) Metro Piller no. A901 to A914, Sanathnagar, Hyderabad",17.46873427,78.42830217,5,5,2249914766,3602309841,0,Moosapet Road,trunk,60,254.6321922057349
+16,Khairathabad,Khairathabad,"OLD PS SAIFABAD TO GLOBAL HOSPITAL, LAKDIKAPOOL",17.40481035,78.46406868,8,5,6372002064,5482330197,0,Lakdikapul Road,trunk,60,94.73621910173839
+17,Golconda,Begum Bazar,(MJ Market) MJ Market to Gandhi Bhavan Road,17.38533252,78.47347758,7,3,2847663738,11043257250,0,Mukharam Jahi Road,trunk,60,170.21408339097562
+18,Golconda,Afzalgunj,(Afzalgunj T Junction) AFZALGUNJ T JUNCTION to Shivaji Bridge,17.37494498,78.48107507,5,4,3158827786,3158827792,0,Salarjung Pul,primary,60,108.70403137175154
+19,Golconda,Afzalgunj,"(CBS, Gowliguda) Shivaji Bridge Signal to CBS, GOWLIGUDA",17.37714678,78.48152175,5,3,2180797307,11993413248,0,Mumbai Highway,trunk,60,191.23343714298272
+20,Golconda,Afzalgunj,(Chaderghat X Road) CHADERGHAT X ROAD to SAI BABA TEMPLE,17.38006828,78.49171293,5,2,11836919691,13597158523,0,Chader Ghat Bridge,trunk,Unknown,145.68777559956862
+21,Charminar,Chaderghat,(NALGONDA X ROAD) Nalgonda X Road to Malakpet RUB,17.37574643,78.49731027,6,6,3155752449,306605245,0,Sir Louis Flyover,primary,60,623.0093906383055
+22,Charminar,Chaderghat,(MALAKPET GUNJ / CHERMAS) Malakpet Gunj to PVR Mall,17.3728914,78.50657817,11,10,10277658586,3155766384,0,Vijaywada Highway,trunk,60,52.50310161676805
+23,Charminar,Malakpet,(MOOSARAMBAGH X ROAD) Moon Bean bar to Captial Hotel,17.36964944,78.51558749,7,6,9896456263,8087573767,0,Vijaywada Highway,trunk,60,123.34123350347339
+24,Charminar,Malakpet,(VAIBHAV BUS STOP / DILSUKH NAGAR) Vibhav Bus Stop to Karthika Hospital,17.37070198,78.52299616,5,4,2249918317,2249918315,0,Unknown,residential,Unknown,58.89286420686241
+25,Rajendranagar,Chandrayangutta,(MBNR X ROAD / KESHAVGIRI T JN.) MBNR to Bandalaguda X Road,17.36184957,78.38628499,8,4,2552420245,2552420269,0,Unknown,residential,Unknown,105.76213546308198
+26,Golconda,Langer House,(Bapughat) BAPUGHAT to Tippu Khan Signal,17.37315841,78.40916043,8,8,3579906845,3835259450,0,Unknown,trunk,60,832.6569180217953
+27,Rajendranagar,Rajendranagar,"(PVNR Pillar No. 168 to 184) Cinepolis (Upparapally), Royal Colony, Rambagh Colony",17.35399269,78.42042161,5,4,9623034337,11158218908,0,Unknown,tertiary,Unknown,239.61263670680358
+28,Rajendranagar,Rajendranagar,"(PVNR Pillar No. 138 to 156 ) (Cross road, Hyderguda, Rajendranagar)",17.35937797,78.42607012,6,6,3164011847,3579904090,0,Inner Ring Road,primary,Unknown,178.0475138856328
+29,Rajendranagar,Mailardevpally,(Durga Nagar X Road ) Mailardevpally wines to Durganagar X road,17.31435798,78.44406295,5,5,12987551991,4311354388,0,Inner Ring Road,trunk,60,29.964947240423484
+30,Rajendranagar,Mailardevpally,(Mehfil Hotel to Prime function hall),17.3164315,78.45255167,7,7,3612537834,3157570017,0,Unknown,residential,Unknown,72.93129909172214
+31,Rajendranagar,Chandrayangutta,(Bandlaguda X Road) Bandlaguda PS to Highway Restaurent,17.3180206,78.46599142,17,13,3670019235,3612538245,0,Unknown,residential,Unknown,50.58510658813303
+32,Rajendranagar,Chandrayangutta,"(Omer Hotel, Baba Nagar) Omer Hotel to Poolbagh",17.32950915,78.49069047,9,5,3059812718,2744380081,0,Unknown,residential,Unknown,80.75502766795566
+33,Golconda,Golconda,(Ramdevguda Signal) ( Sarvatra sports Complex to Ayurvedic Hospital,17.37543966,78.39601173,8,6,11539950593,4327976604,0,Unknown,primary,60,96.76680166844406
+34,Golconda,Langer House,(Laxmi Nagar) ( Pillar No. 65 Gudimalkapur Pelicon Signal to Mytri Hospital Crystal building),17.38864902,78.42984362,5,3,13382867223,9666163284,0,Inner Ring Road,primary,Unknown,189.1559035846672
+35,Golconda,Langer House,"Pillar No. 100 to 116, Mogal ka Naala",17.37897259,78.43269176,9,6,1321856836,1321854844,0,Unknown,residential,Unknown,34.03593846063992
+36,Golconda,Langer House,(Langer House Dargah / Military Hospital) (Langer House Dargah to Panchakhana Masjid near Military Hospital),17.372137,78.404968,6,5,3835259401,3835259466,0,Unknown,trunk_link,Unknown,42.70110600017371
+37,Secunderabad,Mahankali,Plaza X Road near Parade Ground (Plaz to SBI X Road),17.44322768,78.49587016,5,2,12841106290,1779488052,0,Sardar Patel Road,primary,60,43.02711429233007
+38,Secunderabad,Nallakunta,Vidaya Nagar X Road (Vidya Nagar X Road to Papaji Dhaba),17.40503135,78.51525071,8,4,3415837336,3164418515,0,Unknown,secondary_link,Unknown,35.32625016496539
+39,Secunderabad,Nallakunta,Tilak Nagar RUB Fever Hospital to wards Bhatukamma kunta Signal),17.39381959,78.51158993,7,2,1316861501,1152749073,0,Tilak Nagar Road,tertiary,Unknown,60.853265060964546
+40,Secunderabad,O U Sity,Habsiguda X Road ( Street No. 8 to Habsiguda Fire Station,17.41917,78.54111,17,12,3217011434,3598253855,0,Habsiguda Main Road,primary,60,72.7251135742738
+41,Secunderabad,O U Sity,Tarnaka X Road (Tarnaka X Road to habsiguda Fire Station),17.42694,78.53111,15,10,308613843,9699614069,0,Maula Ali Road,primary,60,30.858184916800408
+42,Secunderabad,Lallaguda,Mettuguda X Road (Mettuguda metro Station to Alugadda Bavi X Road),17.43639,78.51889,8,6,1779552087,12329989084,0,Unknown,tertiary,Unknown,34.47299958123673
+43,Secunderabad,OU Sity,Adikmet (Non Teaching Function Hall OU to Ramalayam),17.40669,78.51747,6,5,308613999,308613982,0,Osmania University Road,secondary,50,1227.3594364510889
+44,Khairathabad,Sultan Bazar,( Womens College) Andhra Bank Koti to DMHS Signal,17.38549,78.4854,5,3,3612562111,3612562251,0,Unknown,residential,Unknown,113.68310062229114
+45,Charminar,Santosh Nagar,(Pisalbanda X Road) Pisalbanda X road to Owais Hospital,17.34172951,78.50414041,8,5,3157569978,2244372936,0,APJ Abdul Kalam Flyover,trunk,60,1514.7722811267936
+46,Jubilee Hills,Banjara Hills,Masab Tank,17.402962,78.450754,9,2,2857758744,3612570311,0,Chacha Nehru Park Road,residential,Unknown,154.88947709930076
+47,Jubilee Hills,Jubilee Hills,(Jubilee Hills Check Post) Jubilee Hills Check Post to chiranjeevi Blood Bank,17.427891,78.416909,10,2,356328074,6199358208,0,Road No 10,secondary,60,106.12724631202627
+48,Jubilee Hills,Banjara Hills,(KBR Park) Park hyatt Hotel to Basavatarakam Hospital,17.42472,78.43401,5,3,3602299994,5985024321,0,Road No 3,primary,60,116.03196167389858
+49,Jubilee Hills,Banjara Hills,"(TV 9 Office, Rd. No. 3) Indian Oil Petrol Pump to Mountain Bakery",17.42668469,78.43909171,5,4,5985024323,11039364224,0,Road No 3,primary,60,167.45898280533945

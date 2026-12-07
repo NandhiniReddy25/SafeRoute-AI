@@ -1,0 +1,8 @@
+sl_no,zone,police_station,location_name,latitude,longitude,total_accidents,total_fatalities,road_node_u,road_node_v,road_edge_key,road_name,highway_type,maxspeed,road_length_m
+5,Rajendranagar,Bahadurpura,(ZOO PARK / TADBUN X ROADS) Bahadurpura X Road to Zoo Park,17.356903,78.4514929,10,10,2857758558,2857758556,0,Zoo Park Main Road,secondary,Unknown,139.36151639531943
+12,Jubilee Hills,SR Nagar,(ESI HOSPITAL / ERRAGADDA) ESI Metro Station to Gokul Theatre,17.4319117,78.5519321,14,6,2236750505,2236750551,0,Unknown,residential,Unknown,40.128897470842396
+16,Khairathabad,Khairathabad,"OLD PS SAIFABAD TO GLOBAL HOSPITAL, LAKDIKAPOOL",17.4046178,78.4644581,8,5,12595322874,3207154789,0,Lakdikapul Road,trunk,60,29.518609123007742
+21,Charminar,Chaderghat,(NALGONDA X ROAD) (Nalgonda X Road to Malakpet RUB),17.3753647,78.4985746,6,6,3155752449,306605245,0,Sir Louis Flyover,primary,60,623.0093906383055
+22,Charminar,Chaderghat,(MALAKPET GUNJ / CHERMAS) (Malakpet Gunj to PVR Mall,17.3746375,78.5051827,11,10,312820080,3612558577,0,malakpet gunj road,residential,Unknown,180.50487370768462
+30,Rajendranagar,Mailardevpally,Airport road / (Mehfil Hotel to Prime function hall),17.307312,78.4503271,7,7,2794300044,3612534179,0,Airport Road,secondary,60,259.314644115358
+46,Jubilee Hills,Banjara Hills,Masab Tank,17.4029622,78.450754,9,2,2857758744,3612570311,0,Chacha Nehru Park Road,residential,Unknown,154.88947709930076

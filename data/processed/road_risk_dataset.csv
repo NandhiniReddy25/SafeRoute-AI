@@ -1,0 +1,50 @@
+sl_no,location_name,predicted_accidents_2025,predicted_risk_score,predicted_risk_level,road_name,highway_type,road_length_m,road_risk_score,road_risk_level,road_type_risk_factor,combined_risk_score,combined_risk_level
+10,"(Shamshabad) MRO Office Kaman, Shamshabad to Begum's India Garden Function hall",6.88,100.0,HIGH,Unknown,residential,54.87915586473463,100.0,HIGH,0.5,90.0,HIGH
+12,(ESI HOSPITAL / ERRAGADDA) ESI Metro Station to Gokul Theatre,6.02,87.44,HIGH,Mumbai Highway,trunk,49.95521137340501,87.44,HIGH,0.95,88.95,HIGH
+17,(MJ Market) MJ Market to Gandhi Bhavan Road,5.82,84.65,HIGH,Mukharam Jahi Road,trunk,170.21408339097562,84.65,HIGH,0.95,86.72,HIGH
+40,Habsiguda X Road ( Street No. 8 to Habsiguda Fire Station,5.62,81.75,HIGH,Habsiguda Main Road,primary,72.7251135742738,81.75,HIGH,0.85,82.4,HIGH
+33,(Ramdevguda Signal) ( Sarvatra sports Complex to Ayurvedic Hospital,4.77,69.32,HIGH,Unknown,primary,96.76680166844406,69.32,MEDIUM,0.85,72.46,HIGH
+5,(ZOO PARK / TADBUN X ROADS) Bahadurpura X Road to Zoo Park,3.96,57.57,MEDIUM,Flyover,trunk,791.1371502188632,57.57,MEDIUM,0.95,65.06,MEDIUM
+31,(Bandlaguda X Road) Bandlaguda PS to Highway Restaurent,4.67,67.84,HIGH,Unknown,residential,50.58510658813303,67.84,MEDIUM,0.5,64.27,MEDIUM
+7,(Gaganpahad) Gaganpahad Metro Chas & Carry to AKR Bar,3.85,55.96,MEDIUM,Unknown,trunk,13.01574363565149,55.96,MEDIUM,0.95,63.77,MEDIUM
+46,Masab Tank,4.48,65.08,HIGH,Chacha Nehru Park Road,residential,154.88947709930076,65.08,MEDIUM,0.5,62.06,MEDIUM
+22,(MALAKPET GUNJ / CHERMAS) (Malakpet Gunj to PVR Mall,3.01,43.7,MEDIUM,Vijaywada Highway,trunk,52.50310161676805,43.7,MEDIUM,0.95,53.96,MEDIUM
+41,Tarnaka X Road (Tarnaka X Road to habsiguda Fire Station),3.1,45.05,MEDIUM,Maula Ali Road,primary,30.858184916800408,45.05,MEDIUM,0.85,53.04,MEDIUM
+26,(Bapughat) BAPUGHAT to Tippu Khan Signal,2.72,39.52,MEDIUM,Unknown,trunk,832.6569180217953,39.52,LOW,0.95,50.62,MEDIUM
+37,Plaza X Road near Parade Ground (Plaz to SBI X Road),2.84,41.26,MEDIUM,Sardar Patel Road,primary,43.02711429233007,41.26,MEDIUM,0.85,50.01,MEDIUM
+11,"(Thondupally) Indiana Bakery to Masjid E Noori, Shamshabad",3.31,48.08,MEDIUM,Unknown,residential,54.87915586473463,48.08,MEDIUM,0.5,48.46,MEDIUM
+20,(Chaderghat X Road) CHADERGHAT X ROAD to SAI BABA TEMPLE,2.33,33.9,MEDIUM,Chader Ghat Bridge,trunk,145.68777559956862,33.9,LOW,0.95,46.12,MEDIUM
+14,(Moosapet) From Super Gas Auto LPG to Metro Piller no. A960 of Sanathnagar,2.14,31.17,MEDIUM,Sanath Nagar Road,trunk,75.87410346853665,31.17,LOW,0.95,43.94,MEDIUM
+42,Mettuguda X Road (Mettuguda metro Station to Alugadda Bavi X Road),2.56,37.22,MEDIUM,Unknown,tertiary,34.47299958123673,37.22,LOW,0.65,42.78,MEDIUM
+49,"(TV 9 Office, Rd. No. 3) Indian Oil Petrol Pump to Mountain Bakery",2.14,31.17,MEDIUM,Road No 3,primary,167.45898280533945,31.17,LOW,0.85,41.94,MEDIUM
+23,(MOOSARAMBAGH X ROAD) Moon Bean bar to Captial Hotel,1.83,26.54,LOW,Vijaywada Highway,trunk,123.3412335034734,26.54,LOW,0.95,40.23,MEDIUM
+21,(NALGONDA X ROAD) (Nalgonda X Road to Malakpet RUB),1.92,27.84,LOW,Sir Louis Flyover,primary,623.0093906383055,27.84,LOW,0.85,39.27,LOW
+13,(MAITRIVANAM JUNCTION) Maitrivanam Junction to Umesh chandra Statue,1.72,24.98,LOW,Sanjeeva Reddy Nagar Main Road,trunk,221.62417387165837,24.98,LOW,0.95,38.98,LOW
+29,(Durga Nagar X Road ) Mailardevpally wines to Durganagar X road,1.65,24.05,LOW,Inner Ring Road,trunk,29.964947240423484,24.05,LOW,0.95,38.24,LOW
+38,Vidaya Nagar X Road (Vidya Nagar X Road to Papaji Dhaba),2.37,34.49,MEDIUM,Unknown,secondary_link,35.32625016496539,34.49,LOW,0.5,37.59,LOW
+2,"(OLD LOVE / BADE MIYA KABAB, UPPER TANKBUND) Yellama Temple to Maqboom Mohiuddin Statue",1.92,27.84,LOW,Lower Tank Bund Road,secondary,723.4598380793803,27.84,LOW,0.75,37.27,LOW
+43,Adikmet (Non Teaching Function Hall OU to Ramalayam),1.92,27.84,LOW,Osmania University Road,secondary,1227.3594364510889,27.84,LOW,0.75,37.27,LOW
+1,"(CHILDREN PARK, TANKBUND) Alluri Seetharamaju Statue to Komaram Bheem Statue)",1.56,22.69,LOW,Unknown,trunk,1699.7318204999249,22.69,LOW,0.95,37.15,LOW
+27,"(PVNR Pillar No. 168 to 184) Cinepolis (Upparapally), Royal Colony, Rambagh Colony",2.01,29.27,LOW,Unknown,tertiary,239.6126367068036,29.27,LOW,0.65,36.42,LOW
+47,(Jubilee Hills Check Post) Jubilee Hills Check Post to chiranjeevi Blood Bank,1.82,26.44,LOW,Road No 10,secondary,106.12724631202629,26.44,LOW,0.75,36.15,LOW
+34,(Laxmi Nagar) ( Pillar No. 65 Gudimalkapur Pelicon Signal to Mytri Hospital Crystal building),1.62,23.53,LOW,Inner Ring Road,primary,189.1559035846672,23.53,LOW,0.85,35.82,LOW
+32,"(Omer Hotel, Baba Nagar) Omer Hotel to Poolbagh",2.13,30.99,MEDIUM,Unknown,residential,80.75502766795566,30.99,LOW,0.5,34.79,LOW
+15,"(Bharathnagar) Metro Piller no. A901 to A914, Sanathnagar, Hyderabad",1.31,19.09,LOW,Moosapet Road,trunk,254.6321922057349,19.09,LOW,0.95,34.27,LOW
+16,"OLD PS SAIFABAD TO GLOBAL HOSPITAL, LAKDIKAPOOL",1.27,18.43,LOW,Lakdikapul Road,trunk,94.7362191017384,18.43,LOW,0.95,33.74,LOW
+9,"(Simplex) Helios Stone - Imported marble - Exotics to ABC Spacery, Satamrai, Shamshabad",1.83,26.54,LOW,Unknown,residential,54.31061142114317,26.54,LOW,0.5,31.23,LOW
+45,(Pisalbanda X Road) Pisalbanda X road to Owais Hospital,0.98,14.17,LOW,APJ Abdul Kalam Flyover,trunk,1514.7722811267936,14.17,LOW,0.95,30.34,LOW
+4,(PURANAPOOL SHAMSHANGAHT) Puranapool X Road to Bhadurpura X Road,1.31,19.09,LOW,Unknown,secondary,39.5876761133295,19.09,LOW,0.75,30.27,LOW
+19,"(CBS, Gowliguda) Shivaji Bridge Signal to CBS, GOWLIGUDA",0.96,13.97,LOW,Mumbai Highway,trunk,191.23343714298272,13.97,LOW,0.95,30.18,LOW
+25,(MBNR X ROAD / KESHAVGIRI T JN.) MBNR to Bandalaguda X Road,1.68,24.42,LOW,Unknown,residential,105.76213546308198,24.42,LOW,0.5,29.54,LOW
+8,"(Satamrai) Sri Ramachandra Temple, Shamshabad to RR Convention, Satamrai",0.78,11.29,LOW,Unknown,trunk,13.01574363565149,11.29,LOW,0.95,28.03,LOW
+44,( Womens College) Andhra Bank Koti to DMHS Signal,1.47,21.44,LOW,Unknown,residential,113.68310062229114,21.44,LOW,0.5,27.15,LOW
+24,(VAIBHAV BUS STOP / DILSUKH NAGAR) Vibhav Bus Stop to Karthika Hospital,1.43,20.76,LOW,Unknown,residential,58.89286420686241,20.76,LOW,0.5,26.61,LOW
+30,Airport road / (Mehfil Hotel to Prime function hall),1.38,20.1,LOW,Unknown,residential,72.93129909172214,20.1,LOW,0.5,26.08,LOW
+28,"(PVNR Pillar No. 138 to 156 ) (Cross road, Hyderguda, Rajendranagar)",0.75,10.92,LOW,Inner Ring Road,primary,178.0475138856328,10.92,LOW,0.85,25.74,LOW
+3,"(LEPAKSHI, UPPER TANKBUND) Pooja Stall to Bade Miya Kabab",1.24,18.07,LOW,Unknown,residential,134.91682346366423,18.07,LOW,0.5,24.46,LOW
+48,(KBR Park) Park hyatt Hotel to Basavatarakam Hospital,0.55,8.01,LOW,Road No 3,primary,116.03196167389858,8.01,LOW,0.85,23.41,LOW
+18,(Afzalgunj T Junction) AFZALGUNJ T JUNCTION to Shivaji Bridge,0.55,8.01,LOW,Salarjung Pul,primary,108.70403137175154,8.01,LOW,0.85,23.41,LOW
+39,Tilak Nagar RUB Fever Hospital to wards Bhatukamma kunta Signal),0.83,12.11,LOW,Tilak Nagar Road,tertiary,60.85326506096455,12.11,LOW,0.65,22.69,LOW
+6,(BUDVEL RAILWAY STATION ROAD) Budvel Railway Station Road to Starting point of AG College Flyover on NH-44,0.83,12.05,LOW,Unknown,tertiary,391.6822790189931,12.05,LOW,0.65,22.64,LOW
+35,"Pillar No. 100 to 116, Mogal ka Naala",0.6,8.74,LOW,Unknown,residential,34.03593846063992,8.74,LOW,0.5,16.99,LOW
+36,(Langer House Dargah / Military Hospital) (Langer House Dargah to Panchakhana Masjid near Military Hospital),0.55,8.01,LOW,Unknown,trunk_link,42.70110600017371,8.01,LOW,0.5,16.41,LOW

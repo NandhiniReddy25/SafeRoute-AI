@@ -1,0 +1,5759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SafeRoute AI</title>
+
+    <!-- =========================================================
+         LEAFLET
+    ========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+<style>
+
+    /* =========================================================
+       GLOBAL
+    ========================================================== */
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        font-family: Arial, Helvetica, sans-serif;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    button,
+    input {
+        font-family: inherit;
+    }
+
+
+    /* =========================================================
+       SPLASH SCREEN
+    ========================================================== */
+
+    #splashScreen {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+
+        background: linear-gradient(
+            135deg,
+            #0b5cff,
+            #1646c8
+        );
+
+        color: white;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .splash-logo {
+        width: 90px;
+        height: 90px;
+
+        border-radius: 24px;
+
+        background: white;
+        color: #0b5cff;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 42px;
+        font-weight: bold;
+
+        box-shadow:
+            0 12px 40px rgba(0, 0, 0, 0.2);
+
+        margin-bottom: 22px;
+    }
+
+    .splash-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .splash-subtitle {
+        font-size: 15px;
+        opacity: 0.9;
+    }
+
+    .loading-dots {
+        margin-top: 30px;
+
+        display: flex;
+        gap: 7px;
+    }
+
+    .loading-dots span {
+        width: 8px;
+        height: 8px;
+
+        background: white;
+        border-radius: 50%;
+
+        animation: loading 1.2s infinite ease-in-out;
+    }
+
+    .loading-dots span:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .loading-dots span:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    @keyframes loading {
+
+        0%,
+        80%,
+        100% {
+            transform: scale(0.6);
+            opacity: 0.5;
+        }
+
+        40% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+
+    /* =========================================================
+       LOGIN SCREEN
+    ========================================================== */
+
+    #loginScreen {
+        position: fixed;
+        inset: 0;
+        z-index: 9990;
+
+        background: #f5f7fb;
+
+        display: none;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+
+        background: white;
+
+        border-radius: 24px;
+
+        padding: 38px 30px;
+
+        box-shadow:
+            0 15px 50px rgba(0, 0, 0, 0.12);
+
+        text-align: center;
+    }
+
+    .login-logo {
+        width: 72px;
+        height: 72px;
+
+        border-radius: 20px;
+
+        background: #0b5cff;
+        color: white;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 32px;
+        font-weight: bold;
+
+        margin: 0 auto 20px;
+    }
+
+    .login-card h1 {
+        font-size: 28px;
+        color: #111827;
+        margin-bottom: 8px;
+    }
+
+    .login-card p {
+        color: #6b7280;
+
+        font-size: 14px;
+        line-height: 1.5;
+
+        margin-bottom: 28px;
+    }
+
+    #googleLoginButton {
+        width: 100%;
+        height: 52px;
+
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+
+        background: white;
+        color: #1f2937;
+
+        font-size: 16px;
+        font-weight: 600;
+
+        cursor: pointer;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 12px;
+
+        transition: 0.2s;
+    }
+
+    #googleLoginButton:hover {
+        background: #f9fafb;
+
+        box-shadow:
+            0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    #googleLoginButton:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .google-icon {
+        font-size: 21px;
+        font-weight: bold;
+    }
+
+    #loginStatus {
+        min-height: 22px;
+
+        margin-top: 16px;
+
+        color: #dc2626;
+
+        font-size: 13px;
+
+        line-height: 1.4;
+    }
+
+    .login-note {
+        margin-top: 22px;
+
+        color: #9ca3af;
+
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+
+    /* =========================================================
+       MAIN APPLICATION
+    ========================================================== */
+
+    #appScreen {
+        position: fixed;
+        inset: 0;
+
+        display: flex;
+
+        background: #ffffff;
+    }
+
+    #map {
+        position: absolute;
+        inset: 0;
+
+        z-index: 1;
+    }
+
+
+    /* =========================================================
+       TOP HEADER
+    ========================================================== */
+
+    #topHeader {
+        position: absolute;
+
+        top: 0;
+        left: 0;
+        right: 0;
+
+        height: 64px;
+
+        z-index: 1000;
+
+        display: flex;
+        align-items: center;
+
+        padding: 10px 14px;
+
+        pointer-events: none;
+    }
+
+    #appTitle {
+        background: white;
+
+        border-radius: 14px;
+
+        padding: 12px 17px;
+
+        box-shadow:
+            0 4px 18px rgba(0, 0, 0, 0.16);
+
+        font-size: 18px;
+        font-weight: 700;
+
+        color: #111827;
+
+        pointer-events: auto;
+    }
+
+    #menuButton {
+        margin-left: auto;
+
+        width: 44px;
+        height: 44px;
+
+        border: none;
+        border-radius: 50%;
+
+        background: white;
+
+        box-shadow:
+            0 4px 18px rgba(0, 0, 0, 0.16);
+
+        font-size: 21px;
+
+        cursor: pointer;
+
+        pointer-events: auto;
+
+        transition:
+            transform 0.15s ease,
+            box-shadow 0.15s ease;
+    }
+
+    #menuButton:hover {
+        transform: translateY(-1px);
+
+        box-shadow:
+            0 6px 22px rgba(0, 0, 0, 0.20);
+    }
+
+    #menuButton:active {
+        transform: scale(0.95);
+    }
+
+
+    /* =========================================================
+       SEARCH CARD
+    ========================================================== */
+
+    #searchCard {
+        position: absolute;
+
+        top: 76px;
+        left: 14px;
+        right: 14px;
+
+        z-index: 1000;
+
+        background: white;
+
+        border-radius: 18px;
+
+        padding: 12px;
+
+        box-shadow:
+            0 5px 25px rgba(0, 0, 0, 0.17);
+    }
+
+    .location-row {
+        display: flex;
+        align-items: center;
+
+        gap: 9px;
+
+        margin-bottom: 8px;
+    }
+
+    .location-dot {
+        width: 12px;
+        height: 12px;
+
+        border-radius: 50%;
+
+        background: #2563eb;
+
+        flex-shrink: 0;
+    }
+
+    .destination-dot {
+        width: 12px;
+        height: 12px;
+
+        border-radius: 3px;
+
+        background: #ef4444;
+
+        flex-shrink: 0;
+    }
+
+    .location-input {
+        flex: 1;
+        min-width: 0;
+
+        height: 44px;
+
+        border: 1px solid #e5e7eb;
+
+        background: #f9fafb;
+
+        border-radius: 10px;
+
+        padding: 0 12px;
+
+        outline: none;
+
+        font-size: 14px;
+
+        color: #111827;
+    }
+
+    .location-input:focus {
+        border-color: #2563eb;
+        background: white;
+
+        box-shadow:
+            0 0 0 3px rgba(37, 99, 235, 0.08);
+    }
+
+    #searchBtn {
+        width: 100%;
+        height: 46px;
+
+        margin-top: 4px;
+
+        border: none;
+        border-radius: 11px;
+
+        background: #0b5cff;
+        color: white;
+
+        font-size: 15px;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition:
+            background 0.15s ease,
+            transform 0.15s ease;
+    }
+
+    #searchBtn:hover {
+        background: #084dcc;
+    }
+
+    #searchBtn:active {
+        transform: scale(0.99);
+    }
+
+    #searchBtn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+
+    /* =========================================================
+       CURRENT LOCATION
+    ========================================================== */
+
+    #locationBtn {
+        position: absolute;
+
+        right: 16px;
+        bottom: 250px;
+
+        z-index: 1000;
+
+        width: 48px;
+        height: 48px;
+
+        border: none;
+        border-radius: 50%;
+
+        background: white;
+
+        box-shadow:
+            0 4px 18px rgba(0, 0, 0, 0.2);
+
+        font-size: 22px;
+
+        cursor: pointer;
+
+        transition:
+            transform 0.15s ease,
+            box-shadow 0.15s ease;
+    }
+
+    #locationBtn:hover {
+        transform: translateY(-1px);
+
+        box-shadow:
+            0 6px 22px rgba(0, 0, 0, 0.22);
+    }
+
+
+    /* =========================================================
+       STATUS MESSAGE
+    ========================================================== */
+
+    #statusMessage {
+        position: absolute;
+
+        top: 235px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        z-index: 1001;
+
+        background: rgba(17, 24, 39, 0.92);
+
+        color: white;
+
+        padding: 9px 15px;
+
+        border-radius: 20px;
+
+        font-size: 13px;
+
+        display: none;
+
+        max-width: 90%;
+
+        text-align: center;
+    }
+
+
+    /* =========================================================
+   USER MENU
+========================================================= */
+
+#userMenu {
+    position: absolute;
+
+    top: 72px;
+    right: 14px;
+
+    width: 300px;
+    max-width: calc(100vw - 28px);
+
+    z-index: 9000;
+
+    display: none;
+
+    padding: 10px;
+
+    background: rgba(255, 255, 255, 0.98);
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.20);
+
+    backdrop-filter: blur(12px);
+
+    transform-origin: top right;
+}
+
+#userMenu.open {
+    display: block;
+
+    animation:
+        userMenuIn 0.16s ease-out;
+}
+
+@keyframes userMenuIn {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(-6px)
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   USER MENU PROFILE HEADER
+========================================================= */
+
+.user-menu-profile {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px 8px 12px;
+
+    min-width: 0;
+}
+
+.menu-user-avatar {
+    width: 46px !important;
+    height: 46px !important;
+
+    min-width: 46px;
+    min-height: 46px;
+
+    max-width: 46px;
+    max-height: 46px;
+
+    flex: 0 0 46px;
+
+    border-radius: 50% !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1746c7
+        );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+.user-menu-user-info {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+.user-menu-name {
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #111827;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.user-menu-email {
+    margin-top: 3px;
+
+    font-size: 11px;
+
+    color: #6b7280;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   USER MENU DIVIDER
+========================================================= */
+
+.user-menu-divider {
+    height: 1px;
+
+    background: #e5e7eb;
+
+    margin: 3px 2px 6px;
+}
+
+
+/* =========================================================
+   USER MENU BUTTON
+========================================================= */
+
+.menu-action {
+    width: 100%;
+
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 0 11px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #1f2937;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.menu-action:hover {
+    background: #f3f4f6;
+
+    transform: translateX(2px);
+}
+
+.menu-action:active {
+    transform: translateX(0);
+}
+
+.menu-action-icon {
+    width: 24px;
+
+    min-width: 24px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   PROFILE MODAL
+========================================================= */
+
+#profileModal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 20000;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(15, 23, 42, 0.48);
+
+    backdrop-filter: blur(5px);
+}
+
+#profileModal.show {
+    display: flex;
+}
+
+
+/* =========================================================
+   PROFILE MODAL CARD
+========================================================= */
+
+.profile-modal-card {
+    width: min(420px, 100%);
+
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0, 0, 0, 0.28);
+
+    animation:
+        profileModalIn 0.20s ease-out;
+}
+
+@keyframes profileModalIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(12px)
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   PROFILE MODAL HEADER
+========================================================= */
+
+.profile-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.profile-modal-title {
+    font-size: 20px;
+
+    font-weight: 800;
+
+    color: #111827;
+}
+
+.profile-modal-subtitle {
+    margin-top: 4px;
+
+    color: #6b7280;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   PROFILE CLOSE BUTTON
+========================================================= */
+
+.profile-close-btn {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f3f4f6;
+
+    color: #4b5563;
+
+    font-size: 22px;
+
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.profile-close-btn:hover {
+    background: #e5e7eb;
+}
+
+
+/* =========================================================
+   PROFILE ACCOUNT
+========================================================= */
+
+.profile-account {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 22px;
+
+    padding: 12px;
+
+    background: #f8fafc;
+
+    border-radius: 14px;
+}
+
+.profile-avatar-large {
+    width: 64px;
+    height: 64px;
+
+    min-width: 64px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1746c7
+        );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+
+    font-weight: 800;
+}
+
+.profile-account-info {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.profile-account-label {
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: #374151;
+}
+
+.profile-account-email {
+    margin-top: 4px;
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   PROFILE FORM
+========================================================= */
+
+.profile-field {
+    margin-bottom: 15px;
+}
+
+.profile-field label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #374151;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.profile-field input {
+    width: 100%;
+
+    height: 44px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 10px;
+
+    padding: 0 12px;
+
+    font-size: 14px;
+
+    color: #111827;
+
+    outline: none;
+}
+
+.profile-field input:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.10);
+}
+
+.profile-field input[readonly] {
+    background: #f8fafc;
+
+    color: #6b7280;
+
+    cursor: default;
+}
+
+.profile-field-note {
+    margin-top: 5px;
+
+    color: #9ca3af;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   PROFILE SAVE STATUS
+========================================================= */
+
+.profile-save-status {
+    min-height: 18px;
+
+    margin-top: 3px;
+
+    margin-bottom: 8px;
+
+    font-size: 12px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   PROFILE MODAL ACTIONS
+========================================================= */
+
+.profile-modal-actions {
+    display: flex;
+
+    gap: 9px;
+
+    margin-top: 14px;
+}
+
+.profile-cancel-btn,
+.profile-save-btn {
+    flex: 1;
+
+    height: 44px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.profile-cancel-btn {
+    border: 1px solid #e5e7eb;
+
+    background: white;
+
+    color: #374151;
+}
+
+.profile-cancel-btn:hover {
+    background: #f9fafb;
+}
+
+.profile-save-btn {
+    border: none;
+
+    background: #2563eb;
+
+    color: white;
+}
+
+.profile-save-btn:hover {
+    background: #1d4ed8;
+}
+
+.profile-save-btn:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+    /* =========================================================
+       TRAVEL MODE
+    ========================================================== */
+
+    .travel-modes {
+        display: flex;
+
+        gap: 8px;
+
+        margin-bottom: 13px;
+    }
+
+    .travelMode {
+        flex: 1;
+
+        height: 38px;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 10px;
+
+        background: white;
+
+        cursor: pointer;
+
+        font-size: 13px;
+    }
+
+    .travelMode.active {
+        background: #eff6ff;
+
+        border-color: #2563eb;
+
+        color: #1d4ed8;
+
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       ROUTE SUMMARY
+    ========================================================== */
+
+    #routeSummary {
+        display: flex;
+
+        gap: 10px;
+
+        margin-bottom: 12px;
+    }
+
+    .route-stat {
+        flex: 1;
+
+        background: #f8fafc;
+
+        border-radius: 12px;
+
+        padding: 11px;
+    }
+
+    .route-stat-label {
+        color: #6b7280;
+
+        font-size: 11px;
+
+        margin-bottom: 4px;
+    }
+
+    .route-stat-value {
+        color: #111827;
+
+        font-size: 17px;
+
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       RECOMMENDATION
+    ========================================================== */
+
+    #routeRecommendation {
+        background: #eff6ff;
+
+        border-radius: 12px;
+
+        padding: 11px;
+
+        margin-bottom: 12px;
+
+        font-size: 13px;
+
+        line-height: 1.4;
+
+        color: #1e3a8a;
+
+        display: none;
+    }
+
+
+    /* =========================================================
+       ROUTES CONTAINER
+    ========================================================== */
+
+    #routesContainer {
+        display: none;
+
+        margin-top: 10px;
+    }
+
+    .route-card {
+        border: 1px solid #e5e7eb;
+
+        border-radius: 13px;
+
+        padding: 11px;
+
+        margin-bottom: 8px;
+
+        cursor: pointer;
+
+        background: white;
+
+        transition:
+            background 0.15s ease,
+            border-color 0.15s ease;
+    }
+
+    .route-card:hover {
+        background: #f8fafc;
+    }
+
+    .route-card.selected {
+        border: 2px solid #2563eb;
+
+        background: #f8fbff;
+    }
+
+    .route-card-title {
+        font-weight: 700;
+
+        font-size: 13px;
+
+        margin-bottom: 6px;
+    }
+
+    .route-card-info {
+        display: flex;
+
+        justify-content: space-between;
+
+        font-size: 12px;
+
+        color: #6b7280;
+    }
+
+    .route-risk {
+        margin-top: 7px;
+
+        font-size: 12px;
+
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       JOURNEY CONTROLS
+    ========================================================== */
+
+    .journey-controls {
+        width: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 10px;
+
+        margin-top: 10px;
+    }
+
+    .journey-btn {
+        width: 100%;
+
+        min-height: 48px;
+
+        border: none;
+
+        border-radius: 12px;
+
+        font-size: 16px;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        box-sizing: border-box;
+
+        transition:
+            transform 0.15s ease,
+            opacity 0.15s ease,
+            background 0.15s ease;
+    }
+
+    .journey-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .journey-btn:active {
+        transform: translateY(0);
+    }
+
+    .start-journey-btn {
+        background: #2563eb;
+
+        color: white;
+    }
+
+    .start-journey-btn.journey-active {
+        background: #64748b;
+
+        color: white;
+
+        cursor: default;
+    }
+
+    .stop-journey-btn {
+        background: #dc2626;
+
+        color: white;
+    }
+
+    .journey-btn:disabled {
+        opacity: 0.75;
+
+        cursor: not-allowed;
+
+        transform: none;
+    }
+
+
+    /* =========================================================
+       LIVE RISK CARD
+    ========================================================== */
+
+    #riskCard {
+        display: none;
+
+        margin-top: 12px;
+
+        background: #111827;
+
+        color: white;
+
+        border-radius: 15px;
+
+        padding: 13px;
+    }
+
+    .risk-top {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+    }
+
+    #riskScore {
+        font-size: 31px;
+
+        font-weight: 800;
+    }
+
+    #riskLevel {
+        padding: 6px 10px;
+
+        border-radius: 20px;
+
+        background: #16a34a;
+
+        font-size: 12px;
+
+        font-weight: 700;
+    }
+
+    #roadName {
+        margin-top: 7px;
+
+        color: #d1d5db;
+
+        font-size: 12px;
+    }
+
+
+    /* =========================================================
+       RISK WARNING POPUP
+    ========================================================== */
+
+    .risk-warning-popup {
+        position: fixed;
+
+        top: 90px;
+
+        left: 50%;
+
+        transform:
+            translateX(-50%)
+            translateY(-20px);
+
+        width: min(
+            420px,
+            calc(100% - 32px)
+        );
+
+        background: white;
+
+        border-left: 6px solid #ef4444;
+
+        border-radius: 16px;
+
+        padding: 16px 18px;
+
+        box-shadow:
+            0 12px 35px
+            rgba(0, 0, 0, 0.25);
+
+        z-index: 99999;
+
+        opacity: 0;
+
+        pointer-events: none;
+
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease;
+    }
+
+    .risk-warning-popup.show {
+        opacity: 1;
+
+        pointer-events: auto;
+
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+    .risk-warning-top {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        font-size: 18px;
+
+        margin-bottom: 8px;
+    }
+
+    .risk-warning-top button {
+        border: none;
+
+        background: transparent;
+
+        font-size: 25px;
+
+        cursor: pointer;
+
+        color: #666;
+    }
+
+    .risk-warning-location {
+        font-size: 14px;
+
+        font-weight: 600;
+
+        margin-bottom: 8px;
+    }
+
+    .risk-warning-score {
+        font-size: 15px;
+
+        margin-bottom: 8px;
+    }
+
+    .risk-warning-message {
+        font-size: 14px;
+
+        line-height: 1.5;
+    }
+
+    .risk-warning-title {
+        color: #dc2626;
+
+        font-size: 18px;
+
+        font-weight: 700;
+
+        margin-bottom: 8px;
+    }
+
+    .risk-warning-text {
+        color: #333333;
+
+        font-size: 14px;
+
+        line-height: 1.5;
+
+        margin-bottom: 14px;
+    }
+
+    .risk-warning-close {
+        border: none;
+
+        background: #dc2626;
+
+        color: #ffffff;
+
+        padding: 8px 18px;
+
+        border-radius: 8px;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+    }
+
+    .risk-warning-close:hover {
+        background: #b91c1c;
+    }
+
+
+    /* =========================================================
+       HIGH-RISK AHEAD POPUP
+    ========================================================== */
+
+    .high-risk-ahead-popup {
+        position: fixed;
+
+        top: 90px;
+
+        left: 50%;
+
+        transform:
+            translateX(-50%)
+            translateY(-20px);
+
+        width: min(
+            420px,
+            calc(100% - 32px)
+        );
+
+        background: #ffffff;
+
+        border: 2px solid #dc2626;
+
+        border-left: 6px solid #dc2626;
+
+        border-radius: 14px;
+
+        box-shadow:
+            0 8px 30px
+            rgba(0, 0, 0, 0.20);
+
+        padding: 16px;
+
+        z-index: 99999;
+
+        opacity: 0;
+
+        pointer-events: none;
+
+        transition:
+            opacity 0.25s ease,
+            transform 0.25s ease;
+    }
+
+    .high-risk-ahead-popup.show {
+        opacity: 1;
+
+        pointer-events: auto;
+
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+    .high-risk-ahead-top {
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+    .high-risk-ahead-icon {
+        font-size: 28px;
+
+        line-height: 1;
+    }
+
+    .high-risk-ahead-top strong {
+        display: block;
+
+        color: #b91c1c;
+
+        font-size: 17px;
+
+        font-weight: 800;
+    }
+
+    .high-risk-ahead-distance {
+        margin-top: 3px;
+
+        color: #374151;
+
+        font-size: 14px;
+
+        font-weight: 700;
+    }
+
+    .high-risk-ahead-top button {
+        margin-left: auto;
+
+        border: none;
+
+        background: transparent;
+
+        color: #6b7280;
+
+        font-size: 24px;
+
+        cursor: pointer;
+
+        line-height: 1;
+    }
+
+    .high-risk-ahead-location {
+        margin-top: 12px;
+
+        color: #111827;
+
+        font-size: 14px;
+
+        font-weight: 700;
+    }
+
+    .high-risk-ahead-score {
+        margin-top: 7px;
+
+        color: #4b5563;
+
+        font-size: 13px;
+    }
+
+    .high-risk-ahead-score strong {
+        color: #dc2626;
+    }
+
+    .high-risk-ahead-message {
+        margin-top: 10px;
+
+        padding-top: 10px;
+
+        border-top: 1px solid #e5e7eb;
+
+        color: #4b5563;
+
+        font-size: 13px;
+
+        line-height: 1.5;
+    }
+
+
+    /* =========================================================
+       LAST TRIP DETAILS
+    ========================================================== */
+    .last-trip-card {
+        display: none;
+        margin-top: 10px;
+        background: #ffffff;
+        border: 1px solid #e5ebf4;
+        border-radius: 16px;
+        padding: 13px;
+        box-shadow: 0 5px 18px rgba(15,23,42,.08);
+    }
+    .last-trip-card.has-data { display: block !important; }
+    .last-trip-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    .last-trip-title { font-weight: 800; color: #10213f; font-size: 14px; }
+    .last-trip-subtitle { margin-top: 2px; color: #7b8798; font-size: 11px; }
+    .last-trip-toggle {
+        width: 30px; height: 30px; border: 0; border-radius: 50%;
+        background: #f3f7fb; color: #2563eb; font-size: 22px;
+        cursor: pointer; transition: transform .2s ease;
+    }
+    .last-trip-card.expanded .last-trip-toggle { transform: rotate(90deg); }
+    .last-trip-content { display: none; margin-top: 10px; }
+    .last-trip-card.expanded .last-trip-content { display: block; }
+    .last-trip-grid {
+        display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px;
+    }
+    .last-trip-grid > div {
+        background: #f7f9fc; border: 1px solid #e8edf5; border-radius: 10px; padding: 9px;
+    }
+    .last-trip-grid span, .last-trip-risk-row span { display:block; color:#7b8798; font-size:10px; margin-bottom:3px; }
+    .last-trip-grid strong, .last-trip-risk-row strong { color:#10213f; font-size:14px; }
+    .last-trip-risk-row {
+        margin-top: 7px; padding: 9px; border-radius: 10px; background:#f7f9fc;
+        display:flex; justify-content:space-between; align-items:center;
+    }
+    .last-trip-assessment {
+        margin-top: 7px; padding: 9px; border-radius: 10px;
+        background:#ecfdf5; color:#166534; font-size:12px; font-weight:700;
+    }
+
+    /* =========================================================
+       POST-TRIP SAFETY REPORT
+    ========================================================== */
+
+    .trip-report {
+        display: none;
+
+        margin-top: 14px;
+
+        background: #ffffff;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 16px;
+
+        padding: 15px;
+
+        box-shadow:
+            0 5px 20px
+            rgba(0, 0, 0, 0.08);
+
+        position: relative;
+
+        z-index: 2000;
+    }
+
+    .trip-report.show {
+        display: block;
+    }
+
+    .trip-report-header {
+        display: flex;
+
+        align-items: flex-start;
+
+        justify-content: space-between;
+
+        gap: 10px;
+
+        margin-bottom: 14px;
+    }
+
+    .trip-report-title {
+        font-size: 17px;
+
+        font-weight: 800;
+
+        color: #111827;
+    }
+
+    .trip-report-subtitle {
+        margin-top: 3px;
+
+        font-size: 12px;
+
+        color: #6b7280;
+    }
+
+    .trip-report-close {
+        width: 32px;
+        height: 32px;
+
+        border: none;
+
+        border-radius: 50%;
+
+        background: #f3f4f6;
+
+        color: #4b5563;
+
+        font-size: 22px;
+
+        line-height: 1;
+
+        cursor: pointer;
+    }
+
+    .trip-report-close:hover {
+        background: #e5e7eb;
+    }
+
+    .trip-report-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+
+        margin-bottom: 10px;
+    }
+
+    .trip-report-stat {
+        background: #f8fafc;
+
+        border-radius: 11px;
+
+        padding: 10px;
+    }
+
+    .trip-report-label {
+        font-size: 11px;
+
+        color: #6b7280;
+
+        margin-bottom: 4px;
+    }
+
+    .trip-report-value {
+        font-size: 16px;
+
+        font-weight: 800;
+
+        color: #111827;
+    }
+
+    .trip-report-risk-section {
+        background: #f8fafc;
+
+        border-radius: 11px;
+
+        padding: 11px;
+
+        margin-top: 8px;
+    }
+
+    .trip-report-big-value {
+        font-size: 24px;
+
+        font-weight: 800;
+
+        color: #111827;
+    }
+
+    .trip-report-assessment {
+        margin-top: 10px;
+
+        padding: 11px;
+
+        border-radius: 11px;
+
+        background: #ecfdf5;
+
+        color: #166534;
+
+        font-size: 14px;
+
+        font-weight: 800;
+
+        text-align: center;
+    }
+
+    .trip-report-details {
+        margin-top: 9px;
+
+        color: #6b7280;
+
+        font-size: 12px;
+
+        line-height: 1.5;
+    }
+
+
+    /* =========================================================
+       USER GPS DIRECTION ARROW
+    ========================================================== */
+
+    .user-location-arrow {
+        background: transparent !important;
+
+        border: none !important;
+    }
+
+    .location-arrow {
+        width: 32px;
+
+        height: 32px;
+
+        position: relative;
+
+        transform-origin: center center;
+
+        transition:
+            transform 0.2s ease;
+
+        filter:
+            drop-shadow(
+                0 1px 2px
+                rgba(0, 0, 0, 0.35)
+            );
+    }
+
+    .arrow-head {
+        position: absolute;
+
+        left: 7px;
+        top: 1px;
+
+        width: 0;
+        height: 0;
+
+        border-left: 9px solid transparent;
+
+        border-right: 9px solid transparent;
+
+        border-bottom: 20px solid #1976d2;
+    }
+
+    .arrow-body {
+        position: absolute;
+
+        left: 13px;
+        top: 17px;
+
+        width: 6px;
+        height: 12px;
+
+        background: #1976d2;
+
+        border-radius: 2px;
+    }
+
+
+    /* =========================================================
+       FINAL BOTTOM PANEL
+    ========================================================== */
+
+    #bottomPanel {
+        position: absolute !important;
+
+        left: 0 !important;
+        right: 0 !important;
+
+        top: auto !important;
+        bottom: 0 !important;
+
+        z-index: 1000 !important;
+
+        width: auto !important;
+
+        max-height: 65vh;
+
+        overflow-y: auto;
+
+        background: white;
+    }
+
+
+    /* =========================================================
+       DESKTOP
+    ========================================================== */
+
+    @media (min-width: 700px) {
+
+        #searchCard {
+            width: 410px;
+
+            right: auto;
+        }
+
+        #bottomPanel {
+            left: 14px !important;
+
+            right: auto !important;
+
+            top: auto !important;
+
+            bottom: 14px !important;
+
+            width: 430px !important;
+
+            max-height: 55vh;
+
+            border-radius: 20px !important;
+        }
+
+        #locationBtn {
+            bottom: 35px;
+        }
+
+    }
+
+
+    /* =========================================================
+       MOBILE
+    ========================================================== */
+
+    @media (max-width: 699px) {
+
+        #appTitle {
+            font-size: 16px;
+
+            padding: 11px 14px;
+        }
+
+        #menuButton {
+            width: 42px;
+
+            height: 42px;
+
+            font-size: 20px;
+        }
+
+        #userMenu {
+    top: 62px;
+    right: 10px;
+
+    width: 300px;
+
+    max-width:
+        calc(100vw - 20px);
+}
+
+#profileModal {
+    padding: 14px;
+}
+
+.profile-modal-card {
+    width: 100%;
+
+    max-height:
+        calc(100vh - 28px);
+
+    border-radius: 18px;
+
+    padding: 18px;
+}
+    }
+
+
+    /* =========================================================
+       ACCESSIBILITY / FOCUS
+    ========================================================== */
+
+    button:focus-visible,
+    input:focus-visible {
+        outline: 3px solid
+            rgba(37, 99, 235, 0.25);
+
+        outline-offset: 2px;
+    }
+
+
+    /* =========================================================
+       REDUCE MOTION
+    ========================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+
+            animation-iteration-count: 1 !important;
+
+            transition-duration: 0.01ms !important;
+
+            scroll-behavior: auto !important;
+        }
+
+    }
+/* =========================================================
+   SAFEROUTE AI — ADVANCED NAVIGATION UI
+========================================================= */
+
+:root {
+    --sr-blue: #2563eb;
+    --sr-blue-dark: #1d4ed8;
+
+    --sr-green: #16a34a;
+    --sr-green-bg: #ecfdf3;
+
+    --sr-yellow: #f59e0b;
+    --sr-yellow-bg: #fff8e1;
+
+    --sr-red: #ef4444;
+    --sr-red-bg: #fff1f2;
+
+    --sr-text: #172033;
+    --sr-muted: #697386;
+
+    --sr-border: #e7ebf0;
+
+    --sr-white: rgba(255,255,255,0.96);
+
+    --sr-shadow:
+        0 12px 35px rgba(15,23,42,0.14);
+}
+
+
+/* =========================================================
+   MAP
+========================================================= */
+
+#map {
+    filter: saturate(0.94) contrast(1.01);
+}
+
+
+/* =========================================================
+   TOP NAVIGATION
+========================================================= */
+
+#topHeader {
+    position: absolute;
+
+    top: 14px;
+    left: 20px;
+    right: 20px;
+
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    pointer-events: none;
+
+    z-index: 5000;
+}
+
+
+/* Brand */
+
+#appTitle {
+    pointer-events: auto;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 50px;
+
+    padding: 0 19px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.96);
+
+    border: 1px solid rgba(255,255,255,0.85);
+
+    box-shadow:
+        0 8px 28px rgba(15,23,42,0.13);
+
+    color: var(--sr-text);
+
+    font-size: 18px;
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* Menu */
+
+#menuButton {
+    pointer-events: auto;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    background: rgba(255,255,255,0.96);
+
+    color: #172033;
+
+    font-size: 21px;
+
+    box-shadow:
+        0 8px 25px rgba(15,23,42,0.15);
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+#menuButton:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 12px 30px rgba(15,23,42,0.2);
+}
+
+
+/* =========================================================
+   SEARCH CARD
+========================================================= */
+
+#searchCard {
+
+    position: absolute;
+
+    top: 82px;
+    left: 20px;
+
+    width: 410px;
+
+    max-width:
+        calc(100% - 40px);
+
+    padding: 13px;
+
+    border-radius: 20px;
+
+    background: var(--sr-white);
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    box-shadow: var(--sr-shadow);
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter:
+        blur(15px);
+
+    z-index: 4000;
+}
+
+
+/* Search inputs */
+
+.location-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 7px;
+}
+
+.location-row input {
+
+    height: 43px;
+
+    border-radius: 12px;
+
+    border: 1px solid var(--sr-border);
+
+    background: #f8fafc;
+
+    padding:
+        0 13px;
+
+    font-size: 14px;
+
+    color: var(--sr-text);
+
+    outline: none;
+
+    transition: 0.18s ease;
+}
+
+.location-row input:focus {
+
+    background: white;
+
+    border-color:
+        rgba(37,99,235,0.55);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(37,99,235,0.08);
+}
+
+
+/* Search button */
+
+#findRoutesBtn,
+#findSaferRoutesBtn,
+.find-routes-btn {
+
+    width: 100%;
+
+    height: 44px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 17px
+        rgba(37,99,235,0.25);
+
+    transition: 0.18s ease;
+}
+
+#findRoutesBtn:hover,
+#findSaferRoutesBtn:hover,
+.find-routes-btn:hover {
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 9px 22px
+        rgba(37,99,235,0.32);
+}
+
+
+/* =========================================================
+   MAIN ROUTE PANEL
+========================================================= */
+
+#bottomPanel {
+
+    position: absolute;
+
+    left: 20px;
+    bottom: 18px;
+
+    width: 480px;
+
+    max-width:
+        calc(100% - 40px);
+
+    max-height:
+        calc(100% - 350px);
+
+    overflow-y: auto;
+
+    padding: 12px;
+
+    border-radius: 22px;
+
+    background:
+        rgba(255,255,255,0.96);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.95);
+
+    box-shadow:
+        0 18px 50px
+        rgba(15,23,42,0.18);
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+
+    z-index: 3500;
+}
+
+
+/* scrollbar */
+
+#bottomPanel::-webkit-scrollbar {
+    width: 5px;
+}
+
+#bottomPanel::-webkit-scrollbar-thumb {
+    background: #d5d9e0;
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   PANEL HANDLE
+========================================================= */
+
+.panel-handle {
+
+    width: 34px;
+    height: 4px;
+
+    margin:
+        0 auto 10px;
+
+    border-radius: 20px;
+
+    background:
+        #d7dce3;
+}
+
+
+/* =========================================================
+   TRAVEL MODE
+========================================================= */
+
+.travel-modes {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 6px;
+
+    margin-bottom: 9px;
+}
+
+.travelMode {
+
+    height: 38px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid
+        var(--sr-border);
+
+    background:
+        #ffffff;
+
+    color:
+        #4b5563;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.18s ease;
+}
+
+.travelMode:hover {
+
+    background:
+        #f8fafc;
+}
+
+.travelMode.active {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    border-color:
+        #2563eb;
+
+    color: white;
+
+    box-shadow:
+        0 5px 14px
+        rgba(37,99,235,0.22);
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+#routeSummary {
+
+    display: grid !important;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 6px;
+
+    margin-bottom: 9px;
+}
+
+.route-stat {
+
+    min-height: 58px;
+
+    padding: 9px 11px;
+
+    border-radius: 11px;
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid
+        #edf0f4;
+}
+
+.route-stat-label {
+
+    color:
+        #8a93a3;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        0.5px;
+}
+
+.route-stat-value {
+
+    margin-top: 3px;
+
+    color:
+        var(--sr-text);
+
+    font-size: 16px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   ROUTE CARDS
+========================================================= */
+
+#routesContainer {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-top: 7px;
+}
+
+.route-card {
+
+    position: relative;
+
+    padding: 12px;
+
+    border-radius: 13px !important;
+
+    border:
+        1px solid
+        #e5e9ef !important;
+
+    background:
+        #ffffff !important;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border 0.18s ease;
+}
+
+.route-card:hover {
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 6px 20px
+        rgba(15,23,42,0.08);
+}
+
+.route-card.selected {
+
+    border:
+        2px solid
+        #16a34a !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f0fdf4,
+            #ffffff
+        ) !important;
+
+    box-shadow:
+        0 7px 22px
+        rgba(22,163,74,0.13);
+}
+
+
+/* =========================================================
+   RECOMMENDATION
+========================================================= */
+
+#routeRecommendation {
+
+    margin:
+        8px 0;
+
+    padding:
+        10px 11px;
+
+    border-radius:
+        12px;
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid
+        #edf0f4;
+}
+
+
+/* =========================================================
+   WHY THIS ROUTE
+========================================================= */
+
+#routeSafetyExplanation {
+
+    margin:
+        8px 0;
+
+    padding:
+        11px;
+
+    border-radius:
+        12px;
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid
+        #e9edf2;
+}
+
+
+/* =========================================================
+   JOURNEY BUTTONS
+========================================================= */
+
+#startJourneyBtn,
+#stopJourneyBtn {
+
+    height: 45px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+#startJourneyBtn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        ) !important;
+
+    color:
+        white !important;
+
+    border:
+        none !important;
+
+    box-shadow:
+        0 7px 19px
+        rgba(37,99,235,0.25);
+}
+
+#stopJourneyBtn {
+
+    background:
+        #ffffff !important;
+
+    color:
+        #dc2626 !important;
+
+    border:
+        1px solid
+        #fecaca !important;
+
+    box-shadow:
+        none;
+}
+
+#startJourneyBtn:hover {
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(37,99,235,0.32);
+}
+
+#stopJourneyBtn:hover {
+
+    background:
+        #fff5f5 !important;
+}
+
+
+/* =========================================================
+   LIVE RISK
+========================================================= */
+
+#riskCard {
+
+    margin-top:
+        8px !important;
+
+    padding:
+        12px !important;
+
+    border-radius:
+        13px !important;
+
+    background:
+        #f8fafc !important;
+
+    border:
+        1px solid
+        #e7ebf0 !important;
+}
+
+
+/* =========================================================
+   USER MENU
+========================================================= */
+
+#userMenu {
+
+    border-radius:
+        18px !important;
+
+    background:
+        rgba(255,255,255,0.97) !important;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.95) !important;
+
+    box-shadow:
+        0 18px 45px
+        rgba(15,23,42,0.18) !important;
+
+    backdrop-filter:
+        blur(18px);
+}
+
+.menu-action {
+
+    border-radius:
+        10px !important;
+
+    min-height:
+        42px !important;
+}
+
+.menu-action:hover {
+
+    background:
+        #f5f7fa !important;
+}
+
+.logout-action {
+
+    color:
+        #dc2626 !important;
+}
+
+.logout-action:hover {
+
+    background:
+        #fff1f2 !important;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #topHeader {
+
+        top:
+            10px;
+
+        left:
+            10px;
+
+        right:
+            10px;
+    }
+
+    #appTitle {
+
+        min-height:
+            44px;
+
+        padding:
+            0 13px;
+
+        border-radius:
+            14px;
+
+        font-size:
+            16px;
+    }
+
+    #menuButton {
+
+        width:
+            44px;
+
+        height:
+            44px;
+    }
+
+    #searchCard {
+
+        top:
+            65px;
+
+        left:
+            10px;
+
+        width:
+            calc(100% - 20px);
+    }
+
+    #bottomPanel {
+
+        left:
+            10px;
+
+        bottom:
+            10px;
+
+        width:
+            calc(100% - 20px);
+
+        max-height:
+            58%;
+    }
+
+    #routeSummary {
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+/* =========================================================
+   RISK BADGES
+========================================================= */
+
+.risk-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding:
+        5px 9px;
+
+    border-radius:
+        999px;
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+}
+
+.risk-badge.low {
+
+    color:
+        #15803d;
+
+    background:
+        #dcfce7;
+}
+
+.risk-badge.medium {
+
+    color:
+        #a16207;
+
+    background:
+        #fef3c7;
+}
+
+.risk-badge.high {
+
+    color:
+        #dc2626;
+
+    background:
+        #fee2e2;
+}
+
+
+/* Risk score */
+
+.risk-score-low {
+    color:
+        #16a34a;
+}
+
+.risk-score-medium {
+    color:
+        #d97706;
+}
+
+.risk-score-high {
+    color:
+        #dc2626;
+}
+
+
+/* =========================================================
+   SAFEROUTE AI — FINAL ADVANCED NAVIGATION POLISH
+========================================================= */
+
+#topHeader {
+    top: 14px !important;
+    left: 20px !important;
+    right: 20px !important;
+    height: 54px !important;
+}
+
+#appTitle {
+    min-height: 50px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 0 16px !important;
+    border-radius: 17px !important;
+    background: rgba(255,255,255,0.96) !important;
+    border: 1px solid rgba(255,255,255,0.95) !important;
+    box-shadow: 0 9px 30px rgba(15,23,42,0.14) !important;
+    backdrop-filter: blur(14px);
+}
+
+.brand-shield {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    color: #fff;
+    font-size: 15px;
+    box-shadow: 0 5px 12px rgba(37,99,235,0.25);
+}
+
+.brand-main {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.45px;
+    color: #172033;
+}
+
+.brand-subtitle {
+    margin-left: 4px;
+    padding-left: 10px;
+    border-left: 1px solid #e5e7eb;
+    color: #7b8494;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .15px;
+}
+
+#menuButton {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    background: rgba(255,255,255,0.97) !important;
+    box-shadow: 0 9px 30px rgba(15,23,42,0.14) !important;
+}
+
+/* Search */
+#searchCard {
+    top: 82px !important;
+    left: 20px !important;
+    right: auto !important;
+    width: 420px !important;
+    max-width: calc(100% - 40px) !important;
+    padding: 14px !important;
+    border-radius: 21px !important;
+    background: rgba(255,255,255,0.96) !important;
+    border: 1px solid rgba(255,255,255,0.95) !important;
+    box-shadow: 0 16px 42px rgba(15,23,42,0.16) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.search-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 2px 2px 11px;
+}
+
+.search-card-title {
+    color: #172033;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.search-card-subtitle {
+    margin-top: 2px;
+    color: #8a93a3;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.search-card-badge {
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.location-input {
+    height: 44px !important;
+    border-radius: 12px !important;
+    background: #f8fafc !important;
+}
+
+.location-input:focus {
+    background: #fff !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 4px rgba(37,99,235,.08) !important;
+}
+
+.current-location-button {
+    width: 35px !important;
+    height: 35px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    background: #eff6ff !important;
+    color: #2563eb !important;
+    font-size: 16px !important;
+    cursor: pointer;
+}
+
+#searchBtn {
+    height: 46px !important;
+    margin-top: 6px !important;
+    border-radius: 13px !important;
+    background: linear-gradient(135deg,#2563eb,#1d4ed8) !important;
+    box-shadow: 0 8px 20px rgba(37,99,235,.24) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.search-btn-icon {
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* Floating route sheet */
+#bottomPanel {
+    position: fixed !important;
+    left: 20px !important;
+    right: auto !important;
+    bottom: 18px !important;
+    width: 480px !important;
+    max-width: calc(100% - 40px) !important;
+    max-height: 57vh !important;
+    padding: 12px !important;
+    border-radius: 23px !important;
+    background: rgba(255,255,255,.96) !important;
+    border: 1px solid rgba(255,255,255,.96) !important;
+    box-shadow: 0 18px 52px rgba(15,23,42,.18) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 5000 !important;
+}
+
+.panel-handle {
+    width: 34px !important;
+    height: 4px !important;
+    margin: 0 auto 10px !important;
+    background: #d8dde5 !important;
+}
+
+.route-sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 3px 10px;
+}
+
+.route-sheet-title {
+    color: #172033;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.route-sheet-subtitle {
+    margin-top: 2px;
+    color: #8a93a3;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.route-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #f0fdf4;
+    color: #15803d;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .45px;
+}
+
+.route-live-pill span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34,197,94,.12);
+}
+
+.travel-modes {
+    display: grid !important;
+    grid-template-columns: repeat(3,1fr) !important;
+    gap: 6px !important;
+    margin-bottom: 9px !important;
+}
+
+.travelMode {
+    height: 39px !important;
+    border-radius: 11px !important;
+    font-size: 12px !important;
+}
+
+.travelMode.active {
+    background: linear-gradient(135deg,#2563eb,#1d4ed8) !important;
+    color: #fff !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 5px 14px rgba(37,99,235,.22) !important;
+}
+
+#routeSummary {
+    display: grid !important;
+    grid-template-columns: repeat(2,1fr) !important;
+    gap: 7px !important;
+    margin-bottom: 8px !important;
+}
+
+.route-stat {
+    min-height: 60px !important;
+    padding: 10px 11px !important;
+    border-radius: 12px !important;
+    background: #f8fafc !important;
+    border: 1px solid #edf0f4 !important;
+}
+
+.route-stat-label {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: .45px;
+    color: #8a93a3 !important;
+}
+
+.route-stat-value {
+    margin-top: 3px;
+    font-size: 17px !important;
+    font-weight: 850 !important;
+    color: #172033 !important;
+}
+
+#routeRecommendation {
+    margin: 7px 0 !important;
+    padding: 10px 11px !important;
+    border-radius: 12px !important;
+    background: #f5f9ff !important;
+    border: 1px solid #e2ecff !important;
+    color: #244a88 !important;
+}
+
+#routesContainer {
+    display: flex !important;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 7px !important;
+}
+
+.route-card {
+    margin-bottom: 0 !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+    border: 1px solid #e5e9ef !important;
+    background: #fff !important;
+    transition: transform .18s ease, box-shadow .18s ease, border .18s ease;
+}
+
+.route-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 20px rgba(15,23,42,.08);
+}
+
+.route-card.selected {
+    border: 2px solid #16a34a !important;
+    background: linear-gradient(135deg,#f0fdf4,#fff) !important;
+    box-shadow: 0 8px 22px rgba(22,163,74,.12) !important;
+}
+
+.journey-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 9px;
+}
+
+.journey-btn {
+    min-height: 44px !important;
+    border-radius: 12px !important;
+    font-size: 14px !important;
+}
+
+#startJourneyBtn {
+    background: linear-gradient(135deg,#2563eb,#1d4ed8) !important;
+    box-shadow: 0 8px 20px rgba(37,99,235,.24) !important;
+}
+
+#stopJourneyBtn {
+    background: #fff !important;
+    color: #dc2626 !important;
+    border: 1px solid #fecaca !important;
+}
+
+/* Floating live risk */
+#riskCard {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 24px !important;
+    width: 280px !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    border-radius: 18px !important;
+    background: rgba(17,24,39,.95) !important;
+    color: #fff !important;
+    box-shadow: 0 16px 42px rgba(15,23,42,.25) !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    backdrop-filter: blur(14px);
+    z-index: 7000 !important;
+}
+
+.risk-card-kicker {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #aeb7c6;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .8px;
+}
+
+.risk-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+}
+
+.risk-card-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+#riskScore {
+    font-size: 30px !important;
+    line-height: 1;
+    font-weight: 900 !important;
+}
+
+#roadName {
+    margin-top: 6px !important;
+    color: #cbd5e1 !important;
+    font-size: 11px !important;
+}
+
+#riskLevel {
+    padding: 6px 9px !important;
+    border-radius: 999px !important;
+    background: #16a34a !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+}
+
+/* Map legend */
+#mapLegend {
+    position: fixed;
+    left: 50%;
+    bottom: 17px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(255,255,255,.95);
+    box-shadow: 0 8px 25px rgba(15,23,42,.14);
+    backdrop-filter: blur(12px);
+    color: #596273;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+    z-index: 4000;
+}
+
+.legend-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.legend-dot.low { background: #22c55e; }
+.legend-dot.medium { background: #f59e0b; }
+.legend-dot.high { background: #ef4444; }
+
+.legend-separator {
+    width: 1px;
+    height: 16px;
+    background: #e5e7eb;
+}
+
+.legend-route.selected {
+    width: 23px;
+    height: 4px;
+    border-radius: 999px;
+    background: #16a34a;
+}
+
+/* Profile modal polish */
+#profileModal {
+    z-index: 20000 !important;
+}
+
+.profile-modal-card {
+    width: min(440px,100%) !important;
+    border-radius: 24px !important;
+    padding: 24px !important;
+}
+
+.profile-account {
+    margin-bottom: 20px !important;
+    padding: 13px !important;
+    border-radius: 15px !important;
+    background: linear-gradient(135deg,#f8fafc,#f3f7ff) !important;
+    border: 1px solid #edf1f6 !important;
+}
+
+.profile-avatar-large {
+    width: 68px !important;
+    height: 68px !important;
+    min-width: 68px !important;
+    margin: 0 !important;
+}
+
+.compatibility-hidden-button {
+    display: none !important;
+}
+
+/* Trip report overlay */
+#tripReport {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 21000 !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15,23,42,.46);
+    backdrop-filter: blur(5px);
+}
+
+#tripReport .trip-report-header,
+#tripReport .trip-report-grid,
+#tripReport .trip-report-risk-section,
+#tripReport .trip-report-assessment,
+#tripReport .trip-report-details {
+    width: 100%;
+}
+
+#tripReport > * {
+    max-width: 520px;
+}
+
+/* Ensure the post-trip report is visible as a centered modal when app.js opens it with style.display = "block". */
+#tripReport[style*="display: block"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+#tripReport[style*="display: block"] > * {
+    width: min(520px, 100%) !important;
+}
+
+/* Desktop positioning */
+@media (min-width: 701px) {
+    #locationBtn {
+        right: 20px !important;
+        bottom: 104px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    #topHeader {
+        top: 10px !important;
+        left: 10px !important;
+        right: 10px !important;
+    }
+
+    #appTitle {
+        min-height: 45px !important;
+        padding: 0 12px !important;
+        border-radius: 15px !important;
+    }
+
+    .brand-shield {
+        width: 27px;
+        height: 27px;
+        font-size: 13px;
+    }
+
+    .brand-main {
+        font-size: 16px;
+    }
+
+    .brand-subtitle {
+        display: none;
+    }
+
+    #searchCard {
+        top: 66px !important;
+        left: 10px !important;
+        width: calc(100% - 20px) !important;
+        max-width: none !important;
+    }
+
+    #bottomPanel {
+        left: 10px !important;
+        bottom: 10px !important;
+        width: calc(100% - 20px) !important;
+        max-width: none !important;
+        max-height: 57vh !important;
+        border-radius: 20px !important;
+    }
+
+    #riskCard {
+        right: 10px !important;
+        bottom: 76px !important;
+        width: 230px !important;
+    }
+
+    #mapLegend {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        transform: none;
+        justify-content: center;
+        overflow: hidden;
+        gap: 7px;
+        font-size: 9px;
+    }
+
+    #locationBtn {
+        right: 10px !important;
+        bottom: 315px !important;
+    }
+
+    #tripReport {
+        padding: 12px !important;
+    }
+}
+
+</style>
+
+<style id="safeRouteReferenceUiFinal">
+/* =========================================================
+   SAFE ROUTE AI — REFERENCE IMAGE UI
+   Visual-only overrides. Existing IDs, routing and map logic
+   remain unchanged.
+========================================================= */
+
+:root{
+    --sr-blue:#1769ff;
+    --sr-blue-dark:#0d5be8;
+    --sr-green:#19a463;
+    --sr-green-dark:#087a4b;
+    --sr-yellow:#f5b51b;
+    --sr-red:#ef4b4b;
+    --sr-ink:#10254b;
+    --sr-muted:#61718f;
+    --sr-border:#e5ebf4;
+    --sr-panel:rgba(255,255,255,.96);
+}
+
+#appScreen{background:#eef3f8 !important;}
+
+#topHeader{
+    top:10px !important;
+    left:22px !important;
+    right:22px !important;
+    height:58px !important;
+    padding:0 !important;
+    pointer-events:none;
+}
+
+#appTitle{
+    height:56px !important;
+    padding:0 20px 0 16px !important;
+    border-radius:30px !important;
+    display:flex !important;
+    align-items:center !important;
+    gap:10px !important;
+    box-shadow:0 5px 22px rgba(23,45,79,.13) !important;
+    border:1px solid rgba(222,230,242,.85) !important;
+    font-size:18px !important;
+}
+
+.brand-shield{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:#1769ff;
+    color:#fff;
+    font-size:21px;
+    box-shadow:0 5px 12px rgba(23,105,255,.25);
+}
+
+.brand-main{color:#10254b;font-weight:800;white-space:nowrap;}
+.brand-subtitle{font-size:12px;color:#405a84;font-weight:700;white-space:nowrap;margin-left:12px;}
+
+#menuButton{
+    margin-left:auto !important;
+    width:94px !important;
+    height:56px !important;
+    border-radius:30px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:8px !important;
+    padding:0 14px !important;
+    background:#fff !important;
+    border:1px solid #e0e7f1 !important;
+    box-shadow:0 5px 22px rgba(23,45,79,.13) !important;
+    font-size:0 !important;
+}
+
+.menu-avatar-letter{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:#7a42c5;
+    color:#fff;
+    font-size:17px;
+    font-weight:800;
+}
+
+.menu-chevron{font-size:19px;color:#18345e;line-height:1;}
+
+#searchCard{
+    top:88px !important;
+    left:23px !important;
+    right:auto !important;
+    width:437px !important;
+    padding:12px 14px 16px !important;
+    border-radius:21px !important;
+    background:rgba(255,255,255,.96) !important;
+    border:1px solid rgba(221,229,241,.9) !important;
+    box-shadow:0 10px 30px rgba(25,48,82,.14) !important;
+}
+
+.search-card-heading{display:none !important;}
+
+.location-row{gap:10px !important;margin-bottom:8px !important;}
+.location-dot{width:19px !important;height:19px !important;border-radius:50% !important;background:#1769ff !important;box-shadow:inset 0 0 0 5px #fff,0 0 0 1px #d8e2f2 !important;}
+.destination-dot{width:19px !important;height:19px !important;border-radius:50% !important;background:#ef4b4b !important;position:relative;}
+.destination-dot:after{content:"";position:absolute;inset:5px;background:#fff;border-radius:50%;}
+
+.location-input{
+    height:47px !important;
+    border-radius:13px !important;
+    background:#fff !important;
+    border:1px solid #dce5f1 !important;
+    padding:0 13px !important;
+    font-size:13px !important;
+    font-weight:600 !important;
+    color:#243b64 !important;
+}
+.location-input::placeholder{color:#263d65;opacity:1;}
+
+#currentLocationButton{
+    width:42px !important;height:42px !important;border-radius:50% !important;
+    border:1px solid #e0e7f1 !important;background:#fff !important;
+    color:#1d4f9f !important;font-size:19px !important;
+}
+
+#searchBtn{
+    height:44px !important;
+    margin-top:3px !important;
+    border-radius:22px !important;
+    background:#1769ff !important;
+    font-size:14px !important;
+    box-shadow:0 5px 12px rgba(23,105,255,.18) !important;
+}
+
+#locationBtn{
+    right:40px !important;
+    bottom:68px !important;
+    width:55px !important;height:55px !important;
+    border-radius:50% !important;
+    color:#1554a6 !important;
+    font-size:25px !important;
+    box-shadow:0 7px 20px rgba(22,48,85,.16) !important;
+    border:1px solid #e0e7f1 !important;
+}
+
+#userMenu{
+    top:64px !important;
+    right:40px !important;
+    width:280px !important;
+    border-radius:20px !important;
+    padding:16px !important;
+    background:rgba(255,255,255,.97) !important;
+    border:1px solid #e0e7f1 !important;
+    box-shadow:0 12px 35px rgba(20,42,74,.16) !important;
+    z-index:6000 !important;
+}
+
+.user-menu-profile{gap:12px !important;}
+.menu-user-avatar{width:48px !important;height:48px !important;border-radius:50% !important;background:#7a42c5 !important;color:#fff !important;font-weight:800 !important;font-size:20px !important;}
+.user-menu-name{color:#10254b !important;font-size:14px !important;font-weight:800 !important;}
+.user-menu-email{color:#71809b !important;font-size:11px !important;}
+.menu-action{height:39px !important;border-radius:9px !important;font-size:13px !important;font-weight:700 !important;color:#18345e !important;}
+.menu-action:hover{background:#f0f5ff !important;}
+.logout-action{color:#ef3d3d !important;}
+
+#bottomPanel{
+    left:23px !important;
+    right:auto !important;
+    bottom:59px !important;
+    top:auto !important;
+    width:493px !important;
+    max-height:none !important;
+    padding:14px 14px 16px !important;
+    border-radius:22px !important;
+    background:rgba(255,255,255,.97) !important;
+    border:1px solid rgba(221,229,241,.9) !important;
+    box-shadow:0 12px 35px rgba(25,48,82,.15) !important;
+    overflow:hidden !important;
+    z-index:3000 !important;
+}
+
+.panel-handle{display:none !important;}
+.route-sheet-header{display:none !important;}
+
+.travel-modes{gap:7px !important;margin-bottom:12px !important;}
+.travelMode{
+    height:42px !important;
+    border-radius:12px !important;
+    border:1px solid #dfe7f2 !important;
+    background:#fff !important;
+    color:#29466f !important;
+    font-weight:700 !important;
+    font-size:13px !important;
+}
+.travelMode.active{background:#1769ff !important;border-color:#1769ff !important;color:#fff !important;box-shadow:0 5px 12px rgba(23,105,255,.16) !important;}
+
+#routeSummary{gap:8px !important;margin-bottom:12px !important;}
+.route-stat{padding:12px 13px !important;border-radius:12px !important;background:#fbfcfe !important;border:1px solid #edf1f6 !important;}
+.route-stat-label{font-size:10px !important;color:#637596 !important;font-weight:800 !important;letter-spacing:.2px !important;}
+.route-stat-value{font-size:18px !important;color:#122d58 !important;font-weight:800 !important;}
+.route-risk-summary-stat{min-width:0;}
+.route-risk-summary-pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#9a6700;}
+.route-risk-summary-pill:before{content:"";width:13px;height:13px;border-radius:50%;background:#f7b718;display:inline-block;box-shadow:0 0 0 4px #fff3c9;}
+
+#routeRecommendation{display:none !important;}
+
+#routesContainer{display:block !important;margin-top:10px !important;}
+.route-card{
+    padding:0 !important;
+    margin-bottom:8px !important;
+    border:1px solid #e0e8f3 !important;
+    border-radius:13px !important;
+    background:#fff !important;
+    overflow:hidden !important;
+}
+.route-card.selected{border:2px solid #19a463 !important;background:#f4fff9 !important;box-shadow:none !important;}
+.route-card-main{min-height:72px !important;padding:10px 12px !important;display:grid !important;grid-template-columns:48px minmax(0,1fr) 105px 18px !important;align-items:center !important;gap:8px !important;}
+.route-card-icon{width:40px !important;height:40px !important;border-radius:50% !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:20px !important;background:#edf4ff !important;color:#1756ad !important;}
+.route-card-title-text{font-size:13px !important;color:#17335f !important;font-weight:800 !important;}
+.route-card-meta{font-size:11px !important;color:#5d7398 !important;margin-top:5px !important;font-weight:600 !important;}
+.route-card-risk{display:flex !important;flex-direction:column !important;align-items:center !important;gap:4px !important;}
+.route-risk-level{padding:6px 11px !important;border-radius:999px !important;font-size:10px !important;font-weight:900 !important;white-space:nowrap !important;}
+.route-risk-score{padding:4px 12px !important;border-radius:999px !important;font-size:10px !important;font-weight:900 !important;background:#eef8f2 !important;color:#18804f !important;}
+.route-card-arrow{font-size:25px !important;color:#7890b4 !important;}
+.route-card[data-risk-level="high"] .route-risk-level{background:#ffe5e5 !important;color:#df3838 !important;}
+.route-card[data-risk-level="medium"] .route-risk-level{background:#fff3c9 !important;color:#a66c00 !important;}
+.route-card[data-risk-level="low"] .route-risk-level{background:#def6e8 !important;color:#16814f !important;}
+.route-card[data-risk-level="high"] .route-risk-score{background:#ffe9e9 !important;color:#dc3e3e !important;}
+.route-card[data-risk-level="medium"] .route-risk-score{background:#fff4d3 !important;color:#a66c00 !important;}
+
+/* The screenshot's explanation row sits below the route cards. */
+#routeSafetyExplanation{
+    display:block !important;
+    margin:8px 0 10px !important;
+    padding:10px 12px !important;
+    border:1px solid #e2eaf5 !important;
+    border-radius:12px !important;
+    background:#fbfdff !important;
+}
+.route-safety-title{font-size:12px !important;color:#17335f !important;font-weight:800 !important;}
+.route-safety-main{display:flex !important;align-items:center !important;gap:8px !important;}
+.route-safety-icon{font-size:18px !important;}
+.route-safety-main strong{font-size:11px !important;color:#17335f !important;}
+.route-safety-score,.route-safety-message,.route-safety-distance{font-size:10px !important;color:#7184a2 !important;}
+
+.journey-controls{display:grid !important;grid-template-columns:1.7fr 1fr !important;gap:12px !important;margin-top:10px !important;}
+.journey-btn{height:51px !important;min-height:51px !important;border-radius:12px !important;font-size:14px !important;}
+.start-journey-btn{background:#1769ff !important;}
+.stop-journey-btn{background:#fff !important;color:#e84545 !important;border:1px solid #ffb2b2 !important;}
+
+#riskCard{
+    display:none;
+    right:39px !important;
+    left:auto !important;
+    bottom:61px !important;
+    width:290px !important;
+    margin:0 !important;
+    padding:15px !important;
+    border-radius:20px !important;
+    background:rgba(255,255,255,.97) !important;
+    color:#18345e !important;
+    border:1px solid #dfe7f2 !important;
+    box-shadow:0 12px 32px rgba(25,48,82,.14) !important;
+    z-index:3000 !important;
+}
+.risk-card-heading-row{display:flex;align-items:center;justify-content:space-between;}
+.risk-card-title-wrap{display:flex;align-items:center;gap:8px;}
+.risk-card-shield{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#dff5e8;color:#0c8752;font-size:18px;}
+.risk-card-title{font-size:13px;font-weight:800;color:#17335f;}
+.risk-card-arrow{font-size:24px;color:#8094b5;}
+.risk-card-score-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+.risk-score-wrap{display:flex;align-items:baseline;gap:5px;}
+#riskScore{font-size:34px !important;font-weight:900 !important;color:#19a463 !important;line-height:1 !important;}
+.risk-score-max{font-size:12px;color:#4f678d;font-weight:700;}
+#riskLevel{padding:7px 12px !important;border-radius:999px !important;background:#dff5e8 !important;color:#16814f !important;font-size:10px !important;font-weight:900 !important;}
+.risk-road-row,.risk-condition-row{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:11px;color:#587095;}
+.risk-road-icon,.risk-condition-icon{font-size:17px;color:#5475a8;}
+#roadName{margin:0 !important;color:#587095 !important;font-size:11px !important;}
+
+#mapLegend{
+    left:50% !important;
+    bottom:17px !important;
+    transform:translateX(-50%) !important;
+    padding:8px 14px !important;
+    gap:11px !important;
+    border-radius:999px !important;
+    background:rgba(255,255,255,.95) !important;
+    box-shadow:0 8px 25px rgba(15,23,42,.14) !important;
+    font-size:10px !important;
+    color:#657795 !important;
+    z-index:4000 !important;
+}
+.legend-route.other{display:inline-block;width:22px;height:3px;background:#a9b5c9;border-radius:2px;}
+
+@media (max-width:900px){
+    .brand-subtitle{display:none !important;}
+    #searchCard{width:calc(100vw - 46px) !important;max-width:437px !important;}
+    #bottomPanel{width:calc(100vw - 46px) !important;max-width:493px !important;}
+    #riskCard{right:23px !important;bottom:540px !important;width:280px !important;}
+}
+
+@media (max-width:699px){
+    #topHeader{left:10px !important;right:10px !important;top:8px !important;}
+    #appTitle{padding:0 12px !important;height:48px !important;}
+    .brand-main{font-size:16px !important;}
+    #menuButton{height:48px !important;width:82px !important;}
+    #searchCard{left:10px !important;top:66px !important;width:calc(100vw - 20px) !important;}
+    #bottomPanel{left:10px !important;bottom:10px !important;width:calc(100vw - 20px) !important;border-radius:18px !important;}
+    .route-card-main{grid-template-columns:42px minmax(0,1fr) 88px 14px !important;}
+    .route-card-risk{display:none !important;}
+    .journey-controls{grid-template-columns:1fr !important;}
+    #riskCard{left:10px !important;right:10px !important;bottom:10px !important;width:auto !important;}
+    #mapLegend{max-width:calc(100vw - 20px);overflow:hidden;}
+}
+</style>
+
+
+<style id="safeRouteExactReferenceFix">
+/* =========================================================
+   EXACT REFERENCE LAYOUT — DESKTOP
+   Only visual/layout CSS. Existing JS, routing and map logic
+   are intentionally untouched.
+========================================================= */
+@media (min-width: 901px) {
+    #topHeader {
+        position: fixed !important;
+        top: 10px !important;
+        left: 22px !important;
+        right: 22px !important;
+        z-index: 9000 !important;
+    }
+
+    #searchCard {
+        position: fixed !important;
+        top: 88px !important;
+        left: 23px !important;
+        right: auto !important;
+        width: 437px !important;
+        box-sizing: border-box !important;
+        z-index: 8000 !important;
+    }
+
+    #bottomPanel {
+        position: fixed !important;
+        top: 315px !important;
+        left: 23px !important;
+        right: auto !important;
+        bottom: 14px !important;
+        width: 493px !important;
+        height: auto !important;
+        max-height: calc(100vh - 329px) !important;
+        box-sizing: border-box !important;
+        padding: 14px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-radius: 22px !important;
+        z-index: 7000 !important;
+        scrollbar-width: thin !important;
+        scrollbar-color: #c9d4e5 transparent !important;
+    }
+
+    #bottomPanel::-webkit-scrollbar {
+        width: 7px !important;
+    }
+
+    #bottomPanel::-webkit-scrollbar-track {
+        background: transparent !important;
+    }
+
+    #bottomPanel::-webkit-scrollbar-thumb {
+        background: #c9d4e5 !important;
+        border-radius: 999px !important;
+        border: 1px solid rgba(255,255,255,.8) !important;
+    }
+
+    #bottomPanel .panel-handle,
+    #bottomPanel .route-sheet-header {
+        display: none !important;
+    }
+
+    #bottomPanel .travel-modes {
+        order: 1 !important;
+        flex: 0 0 auto !important;
+        margin-bottom: 10px !important;
+    }
+
+    #bottomPanel #routeSummary {
+        order: 2 !important;
+        flex: 0 0 auto !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        margin-bottom: 9px !important;
+    }
+
+    #bottomPanel #routeRecommendation {
+        display: none !important;
+    }
+
+    #bottomPanel #routesContainer {
+        order: 3 !important;
+        flex: 0 0 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+        margin: 0 !important;
+    }
+
+    #bottomPanel #routeSafetyExplanation {
+        order: 4 !important;
+        flex: 0 0 auto !important;
+        margin: 8px 0 8px !important;
+        display: none !important;
+    }
+
+    #bottomPanel #routeSafetyExplanation.is-expanded {
+        display: block !important;
+    }
+
+    /* Reference order: Safest, Fastest, Shortest. */
+    #routesContainer .route-card[data-route-type="safest_route"] { order: 1 !important; }
+    #routesContainer .route-card[data-route-type="fastest_route"] { order: 2 !important; }
+    #routesContainer .route-card[data-route-type="shortest_route"] { order: 3 !important; }
+
+    #bottomPanel .journey-controls {
+        order: 5 !important;
+        flex: 0 0 auto !important;
+        display: grid !important;
+        grid-template-columns: 1.7fr 1fr !important;
+        gap: 12px !important;
+        margin-top: 9px !important;
+    }
+
+    .journey-btn {
+        height: 51px !important;
+        min-height: 51px !important;
+    }
+
+    /* Search card matches the reference: no extra heading. */
+    .search-card-heading {
+        display: none !important;
+    }
+
+    #currentLocationButton {
+        font-size: 0 !important;
+    }
+
+    #currentLocationButton::before {
+        content: "⌾";
+        font-size: 21px;
+        line-height: 1;
+        color: #1d4f9f;
+    }
+
+    /* Route-card icons are rendered visually from the route type so
+       the existing JavaScript content does not need to change. */
+    .route-card-icon {
+        font-size: 0 !important;
+    }
+
+    .route-card[data-route-type="safest_route"] .route-card-icon::before {
+        content: "🛡";
+        font-size: 22px;
+    }
+
+    .route-card[data-route-type="fastest_route"] .route-card-icon::before {
+        content: "▰";
+        font-size: 22px;
+    }
+
+    .route-card[data-route-type="shortest_route"] .route-card-icon::before {
+        content: "🍃";
+        font-size: 21px;
+    }
+
+    #riskCard {
+        display: block !important;
+        position: fixed !important;
+        right: 39px !important;
+        bottom: 61px !important;
+        left: auto !important;
+        width: 290px !important;
+        z-index: 7500 !important;
+    }
+
+    #locationBtn {
+        position: fixed !important;
+        right: 40px !important;
+        bottom: 68px !important;
+        z-index: 7600 !important;
+    }
+
+    #mapLegend {
+        position: fixed !important;
+        left: 50% !important;
+        bottom: 17px !important;
+        z-index: 7600 !important;
+    }
+
+    #userMenu {
+        position: fixed !important;
+        top: 64px !important;
+        right: 40px !important;
+        z-index: 10000 !important;
+    }
+}
+
+@media (max-width: 900px) {
+    #bottomPanel {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 10px !important;
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        height: auto !important;
+        max-height: 72vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    #bottomPanel #routeSafetyExplanation {
+        display: none !important;
+    }
+
+    #bottomPanel #routeSafetyExplanation.is-expanded {
+        display: block !important;
+    }
+}
+</style>
+
+
+<style id="finalUiStabilityFix">
+/* FINAL UI STABILITY FIX — reference-style initial state + scrollable route sheet */
+@media (min-width: 901px) {
+  #searchCard {
+    top: 88px !important;
+    left: 23px !important;
+    width: 437px !important;
+    z-index: 3500 !important;
+  }
+
+  #bottomPanel {
+    left: 23px !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: 59px !important;
+    width: 493px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 390px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    padding: 14px 14px 16px !important;
+    z-index: 5000 !important;
+    scrollbar-width: thin;
+    scrollbar-color: #b9c7dc transparent;
+  }
+
+  #bottomPanel::-webkit-scrollbar { width: 7px; }
+  #bottomPanel::-webkit-scrollbar-track { background: transparent; }
+  #bottomPanel::-webkit-scrollbar-thumb { background: #c3cfdf; border-radius: 10px; }
+
+  /* Before routes are loaded, keep the sheet compact like the reference. */
+  #bottomPanel:not(.has-routes) {
+    height: 216px !important;
+    max-height: 216px !important;
+    overflow: hidden !important;
+  }
+
+  #bottomPanel.has-routes {
+    min-height: 0 !important;
+  }
+
+  /* Explanation is closed until the user taps a route arrow. */
+  #routeSafetyExplanation {
+    display: none !important;
+  }
+  #routeSafetyExplanation.is-expanded {
+    display: block !important;
+  }
+
+  #riskCard {
+    display: block !important;
+    right: 39px !important;
+    bottom: 61px !important;
+    width: 290px !important;
+    z-index: 6000 !important;
+  }
+}
+
+/* Trip report: one clean centered modal card, not a horizontal row of cards. */
+#tripReport {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 21000 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  padding: 24px !important;
+  background: rgba(15,23,42,.52) !important;
+  backdrop-filter: blur(7px) !important;
+  box-sizing: border-box !important;
+}
+
+#tripReport .trip-report-card-shell {
+  width: min(760px, calc(100vw - 48px)) !important;
+  max-height: calc(100vh - 48px) !important;
+  overflow-y: auto !important;
+  background: #fff !important;
+  border-radius: 24px !important;
+  padding: 22px !important;
+  box-shadow: 0 24px 70px rgba(15,23,42,.28) !important;
+  box-sizing: border-box !important;
+  scrollbar-width: thin;
+}
+
+#tripReport .trip-report-header {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 0 16px !important;
+}
+
+#tripReport .trip-report-grid {
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 10px !important;
+  background: transparent !important;
+}
+
+#tripReport .trip-report-stat {
+  background: #f7f9fc !important;
+  border: 1px solid #e5ebf4 !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+}
+
+#tripReport .trip-report-risk-section,
+#tripReport .trip-report-assessment,
+#tripReport .trip-report-details {
+  width: 100% !important;
+  margin-top: 12px !important;
+  background: #f7f9fc !important;
+  border: 1px solid #e5ebf4 !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 900px) {
+  #bottomPanel {
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    bottom: 10px !important;
+    max-height: 60vh !important;
+  }
+  #bottomPanel:not(.has-routes) {
+    height: 216px !important;
+    max-height: 216px !important;
+  }
+  #riskCard { right: 10px !important; bottom: 82px !important; width: 280px !important; }
+  #tripReport .trip-report-card-shell { width: calc(100vw - 28px) !important; max-height: calc(100vh - 28px) !important; padding: 16px !important; }
+}
+</style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         SPLASH SCREEN
+    ========================================================== -->
+
+    <div id="splashScreen">
+
+        <div class="splash-logo">
+            S
+        </div>
+
+        <div class="splash-title">
+            SafeRoute AI
+        </div>
+
+        <div class="splash-subtitle">
+            Safer navigation for Hyderabad
+        </div>
+
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGIN SCREEN
+    ========================================================== -->
+
+    <div id="loginScreen">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                S
+            </div>
+
+            <h1>
+                Welcome to SafeRoute AI
+            </h1>
+
+            <p>
+                Find safer routes across Hyderabad using
+                road-risk and accident intelligence.
+            </p>
+
+            <button
+    id="googleLoginBtn"
+    type="button"
+>
+    Continue with Google
+</button>
+
+            <div id="loginStatus"></div>
+
+            <div class="login-note">
+                Sign in to access SafeRoute AI navigation.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         MAIN APPLICATION
+    ========================================================== -->
+
+    <div id="appScreen">
+
+    <div id="map"></div>
+
+    <!-- =====================================================
+         TOP HEADER
+    ====================================================== -->
+
+    <div id="topHeader">
+        <div id="appTitle">
+            <span class="brand-shield">🛡</span>
+            <span class="brand-main">SafeRoute AI</span>
+            <span class="brand-subtitle">Safer Routes · Smarter Journeys · Hyderabad</span>
+        </div>
+
+        <button
+            id="menuButton"
+            type="button"
+            title="Menu"
+            aria-label="Open menu"
+        >
+            <span class="menu-avatar-letter">C</span>
+            <span class="menu-chevron">⌄</span>
+        </button>
+    </div>
+
+    <!-- =====================================================
+         SEARCH CARD
+    ====================================================== -->
+
+    <div id="searchCard">
+
+        <div class="search-card-heading">
+            <div>
+                <div class="search-card-title">Plan a safer journey</div>
+                <div class="search-card-subtitle">AI-powered road-risk routing</div>
+            </div>
+            <span class="search-card-badge">AI</span>
+        </div>
+
+        <div class="location-row">
+            <div class="location-dot"></div>
+
+            <input
+                id="startInput"
+                class="location-input"
+                type="text"
+                placeholder="Starting location"
+                autocomplete="off"
+            >
+
+            <button
+                type="button"
+                id="currentLocationButton"
+                class="current-location-button"
+                title="Use my current location"
+                aria-label="Use my current location"
+            >
+                ➤
+            </button>
+        </div>
+
+        <div class="location-row">
+            <div class="destination-dot"></div>
+
+            <input
+                id="destinationInput"
+                class="location-input"
+                type="text"
+                placeholder="Where to?"
+                autocomplete="off"
+            >
+        </div>
+
+        <button
+            id="searchBtn"
+            type="button"
+        >
+            <span class="search-btn-icon">⌕</span>
+            <span>Find Safer Routes</span>
+        </button>
+    </div>
+
+    <!-- CURRENT LOCATION -->
+    <button
+        id="locationBtn"
+        type="button"
+        title="Use current location"
+        aria-label="Use current location"
+    >
+        ➤
+    </button>
+
+    <div id="statusMessage"></div>
+
+    <!-- =========================================================
+         USER MENU
+    ========================================================== -->
+
+    <div id="userMenu" class="user-menu">
+
+        <div class="user-menu-profile">
+            <div id="menuUserAvatar" class="menu-user-avatar">U</div>
+
+            <div class="user-menu-user-info">
+                <div id="userName" class="user-menu-name">User</div>
+                <div id="userEmail" class="user-menu-email">-</div>
+            </div>
+        </div>
+
+        <div class="user-menu-divider"></div>
+
+        <!-- app.js uses profileButton -->
+        <button
+            id="profileButton"
+            class="menu-action"
+            type="button"
+        >
+            <span class="menu-action-icon">✏️</span>
+            <span>Edit Profile</span>
+        </button>
+
+        <!-- Compatibility alias for older inline helper code -->
+        <button
+            id="editProfileButton"
+            class="compatibility-hidden-button"
+            type="button"
+            tabindex="-1"
+            aria-hidden="true"
+        >
+            Edit Profile
+        </button>
+
+        <div class="user-menu-divider"></div>
+
+        <button
+            id="logoutButton"
+            class="menu-action logout-action"
+            type="button"
+        >
+            <span class="menu-action-icon">↪</span>
+            <span>Sign Out</span>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         PROFILE MODAL
+    ========================================================== -->
+
+    <div id="profileModal" class="profile-modal">
+
+        <div class="profile-modal-card">
+
+            <div class="profile-modal-header">
+                <div>
+                    <div class="profile-modal-title">My Profile</div>
+                    <div class="profile-modal-subtitle">
+                        Manage your SafeRoute AI account
+                    </div>
+                </div>
+
+                <button
+                    id="closeProfileModal"
+                    class="profile-close-btn"
+                    type="button"
+                    aria-label="Close profile"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div class="profile-account">
+                <div id="profileAvatar" class="profile-avatar-large">
+                    <span id="profileAvatarText">U</span>
+                </div>
+
+                <div class="profile-account-info">
+                    <div class="profile-account-label">
+                        Signed in with Google
+                    </div>
+
+                    <div
+                        id="profileAccountEmail"
+                        class="profile-account-email"
+                    >
+                        -
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-field">
+                <label for="profileNameInput">Display name</label>
+
+                <input
+                    id="profileNameInput"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Enter your name"
+                >
+            </div>
+
+            <div class="profile-field">
+                <label for="profileEmailInput">Email</label>
+
+                <input
+                    id="profileEmailInput"
+                    type="email"
+                    readonly
+                >
+
+                <div class="profile-field-note">
+                    Your Google account email cannot be changed here.
+                </div>
+            </div>
+
+            <div
+                id="profileSaveStatus"
+                class="profile-save-status"
+            ></div>
+
+            <div class="profile-modal-actions">
+
+                <button
+                    id="cancelProfileButton"
+                    class="profile-cancel-btn"
+                    type="button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    id="saveProfileButton"
+                    class="profile-save-btn"
+                    type="button"
+                >
+                    Save Changes
+                </button>
+
+                <!-- Compatibility alias for newer app.js cache -->
+                <button
+                    id="saveProfileBtn"
+                    class="compatibility-hidden-button"
+                    type="button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                >
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         ROUTE SHEET
+    ====================================================== -->
+
+    <div id="bottomPanel">
+
+        <div class="panel-handle"></div>
+
+        <div class="route-sheet-header">
+            <div>
+                <div class="route-sheet-title">Route intelligence</div>
+                <div class="route-sheet-subtitle">
+                    Compare time, distance and accident risk
+                </div>
+            </div>
+
+            <div class="route-live-pill">
+                <span></span> LIVE
+            </div>
+        </div>
+
+        <div class="travel-modes">
+            <button class="travelMode active" data-mode="car" type="button">
+                🚗 Car
+            </button>
+            <button class="travelMode" data-mode="bus" type="button">
+                🚌 Bus
+            </button>
+            <button class="travelMode" data-mode="walk" type="button">
+                🚶 Walk
+            </button>
+        </div>
+
+        <div id="routeSummary">
+            <div class="route-stat">
+                <div class="route-stat-label">DISTANCE</div>
+                <div id="distance" class="route-stat-value">--</div>
+            </div>
+
+            <div class="route-stat">
+                <div class="route-stat-label">ETA</div>
+                <div id="duration" class="route-stat-value">--</div>
+            </div>
+
+            <div class="route-stat route-risk-summary-stat">
+                <div class="route-stat-label">RISK LEVEL</div>
+                <div id="routeRiskLevel" class="route-risk-summary-pill">--</div>
+            </div>
+        </div>
+
+        <div id="routeRecommendation"></div>
+
+        <div id="routesContainer"></div>
+
+        <div class="journey-controls">
+            <button
+                id="startJourneyBtn"
+                class="journey-btn start-journey-btn"
+                type="button"
+                disabled
+            >
+                <span>🚀</span>
+                <span>Start Journey</span>
+            </button>
+
+            <button
+                id="stopJourneyBtn"
+                class="journey-btn stop-journey-btn"
+                type="button"
+            >
+                <span>■</span>
+                <span>Stop Journey</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         LAST TRIP DETAILS
+    ====================================================== -->
+    <div id="lastTripCard" class="last-trip-card" aria-live="polite">
+        <div class="last-trip-header">
+            <div>
+                <div class="last-trip-title">🧭 Last Trip</div>
+                <div class="last-trip-subtitle">Your most recent journey summary</div>
+            </div>
+            <button id="lastTripToggle" class="last-trip-toggle" type="button" aria-expanded="false">›</button>
+        </div>
+        <div id="lastTripContent" class="last-trip-content">
+            <div class="last-trip-grid">
+                <div><span>Distance</span><strong id="lastTripDistance">--</strong></div>
+                <div><span>Duration</span><strong id="lastTripDuration">--</strong></div>
+                <div><span>Average Risk</span><strong id="lastTripAverageRisk">--</strong></div>
+                <div><span>Highest Risk</span><strong id="lastTripHighestRisk">--</strong></div>
+            </div>
+            <div class="last-trip-risk-row">
+                <span>High-risk areas</span>
+                <strong id="lastTripHighRiskCount">0</strong>
+            </div>
+            <div id="lastTripAssessment" class="last-trip-assessment">No completed trip yet.</div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         FLOATING LIVE RISK CARD
+    ====================================================== -->
+
+    <div id="riskCard">
+        <div class="risk-card-heading-row">
+            <div class="risk-card-title-wrap">
+                <span class="risk-card-shield">🛡</span>
+                <span class="risk-card-title">Live Road Risk</span>
+            </div>
+            <span class="risk-card-arrow">›</span>
+        </div>
+
+        <div class="risk-card-score-row">
+            <div class="risk-score-wrap">
+                <span id="riskScore">--</span>
+                <span class="risk-score-max">/100</span>
+            </div>
+            <div id="riskLevel">--</div>
+        </div>
+
+        <div class="risk-road-row">
+            <span class="risk-road-icon">⌖</span>
+            <span id="roadName">Waiting for GPS...</span>
+        </div>
+
+        <div class="risk-condition-row">
+            <span class="risk-condition-icon">⌁</span>
+            <span id="riskConditions">Road conditions are good</span>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MAP LEGEND
+    ====================================================== -->
+
+    <div id="mapLegend">
+        <div class="legend-group">
+            <span class="legend-dot low"></span>
+            <span>Low</span>
+        </div>
+
+        <div class="legend-group">
+            <span class="legend-dot medium"></span>
+            <span>Medium</span>
+        </div>
+
+        <div class="legend-group">
+            <span class="legend-dot high"></span>
+            <span>High</span>
+        </div>
+
+        <div class="legend-separator"></div>
+
+        <span class="legend-route selected"></span>
+        <span>Selected Route</span>
+
+        <span class="legend-route other"></span>
+        <span>Other Routes</span>
+    </div>
+
+</div>
+
+<!-- =========================================================
+     POST-TRIP SAFETY REPORT
+========================================================== -->
+
+<div id="tripReport" class="trip-report">
+
+    <div class="trip-report-header">
+        <div>
+            <div class="trip-report-title">
+                🛡️ Trip Safety Report
+            </div>
+
+            <div class="trip-report-subtitle">
+                Your journey safety summary
+            </div>
+        </div>
+
+        <button
+            id="closeTripReportBtn"
+            type="button"
+            class="trip-report-close"
+        >
+            ×
+        </button>
+    </div>
+
+
+    <div class="trip-report-grid">
+
+        <div class="trip-report-stat">
+            <div class="trip-report-label">
+                Distance
+            </div>
+
+            <div
+                id="tripReportDistance"
+                class="trip-report-value"
+            >
+                --
+            </div>
+        </div>
+
+
+        <div class="trip-report-stat">
+            <div class="trip-report-label">
+                Duration
+            </div>
+
+            <div
+                id="tripReportDuration"
+                class="trip-report-value"
+            >
+                --
+            </div>
+        </div>
+
+
+        <div class="trip-report-stat">
+            <div class="trip-report-label">
+                Average Risk
+            </div>
+
+            <div
+                id="tripReportAverageRisk"
+                class="trip-report-value"
+            >
+                --
+            </div>
+        </div>
+
+
+        <div class="trip-report-stat">
+            <div class="trip-report-label">
+                Highest Risk
+            </div>
+
+            <div
+                id="tripReportHighestRisk"
+                class="trip-report-value"
+            >
+                --
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="trip-report-risk-section">
+
+        <div class="trip-report-label">
+            High-risk areas encountered
+        </div>
+
+        <div
+            id="tripReportHighRiskCount"
+            class="trip-report-big-value"
+        >
+            0
+        </div>
+
+    </div>
+
+
+    <div
+        id="tripReportAssessment"
+        class="trip-report-assessment"
+    >
+        🟢 Relatively Safe Journey
+    </div>
+
+
+    <div
+        id="tripReportDetails"
+        class="trip-report-details"
+    >
+        Your journey was monitored using live road-risk data.
+    </div>
+
+</div>
+    <!-- =========================================================
+         LEAFLET JAVASCRIPT
+    ========================================================== -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+
+    <!-- =========================================================
+         SPLASH CONTROLLER
+
+         This is deliberately NOT inside Firebase.
+
+         The splash disappears after 3 seconds regardless of
+         whether Firebase has loaded successfully.
+    ========================================================== -->
+
+    <script>
+
+        window.safeRouteSplashFinished = false;
+        window.safeRouteFirebaseUser = null;
+
+        window.safeRouteHandleSplashFinished = null;
+
+
+        setTimeout(function () {
+
+            window.safeRouteSplashFinished = true;
+
+
+            const splash =
+                document.getElementById(
+                    "splashScreen"
+                );
+
+            if (splash) {
+
+                splash.style.display = "none";
+
+            }
+
+
+            /*
+             * app.js will decide whether to show:
+             *
+             * LOGIN
+             *
+             * or
+             *
+             * MAIN APPLICATION
+             */
+
+            if (
+                typeof window.safeRouteHandleSplashFinished ===
+                "function"
+            ) {
+
+                window.safeRouteHandleSplashFinished();
+
+            }
+            else {
+
+                /*
+                 * Firebase/app.js has not loaded yet.
+                 *
+                 * Login is the safe default.
+                 */
+
+                const login =
+                    document.getElementById(
+                        "loginScreen"
+                    );
+
+                if (login) {
+
+                    login.style.display = "flex";
+
+                }
+
+            }
+
+        }, 3000);
+
+    </script>
+
+
+    <!-- =========================================================
+         SAFE ROUTE APPLICATION
+
+         IMPORTANT:
+
+         Firebase + map + routing + GPS are all handled
+         inside ONE file:
+
+             frontend/js/app.js
+
+         app.js MUST be loaded as a MODULE.
+
+         DO NOT add Firebase code anywhere else.
+    ========================================================== -->
+
+    <script
+        type="module"
+        src="./js/app.js"
+    ></script>
+
+
+    <!-- =========================================================
+         BASIC UI HELPERS
+    ========================================================== -->
+
+    <script>
+
+        /*
+         * Travel mode buttons
+         */
+
+        document
+            .querySelectorAll(".travelMode")
+            .forEach(function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        document
+                            .querySelectorAll(
+                                ".travelMode"
+                            )
+                            .forEach(
+                                function (btn) {
+
+                                    btn.classList.remove(
+                                        "active"
+                                    );
+
+                                }
+                            );
+
+
+                        button.classList.add(
+                            "active"
+                        );
+
+
+                        /*
+                         * Let app.js know the selected
+                         * travel mode if it supports it.
+                         */
+
+                        window.safeRouteTravelMode =
+                            button.dataset.mode;
+
+                    }
+                );
+
+            });
+
+
+        /*
+         * Close user menu when clicking outside.
+         */
+
+        document.addEventListener(
+            "click",
+            function (event) {
+
+                const menu =
+                    document.getElementById(
+                        "userMenu"
+                    );
+
+                const menuButton =
+                    document.getElementById(
+                        "menuButton"
+                    );
+
+
+                if (!menu || !menuButton) {
+                    return;
+                }
+
+
+                if (
+    !menu.contains(event.target) &&
+    !menuButton.contains(event.target)
+) {
+    menu.classList.remove("open");
+}
+
+            }
+        );
+
+
+        /*
+         * Route clearing bridge.
+         *
+         * app.js can replace this with its own
+         * window.safeRouteClearRoute implementation.
+         */
+
+        window.safeRouteClearRoute =
+            function () {
+
+                if (
+                    typeof window.clearRoute ===
+                    "function"
+                ) {
+
+                    window.clearRoute();
+
+                    return;
+
+                }
+
+
+                if (
+                    window.safeRouteRouteLayers &&
+                    Array.isArray(
+                        window.safeRouteRouteLayers
+                    )
+                ) {
+
+                    window.safeRouteRouteLayers
+                        .forEach(
+                            function (layer) {
+
+                                try {
+
+                                    if (
+                                        window.safeRouteMap
+                                    ) {
+
+                                        window.safeRouteMap
+                                            .removeLayer(
+                                                layer
+                                            );
+
+                                    }
+
+                                }
+                                catch (error) {
+
+                                    console.warn(
+                                        "Could not remove route layer:",
+                                        error
+                                    );
+
+                                }
+
+                            }
+                        );
+
+                }
+
+            };
+
+            /* =========================================================
+   PROFILE MENU
+========================================================= */
+
+const profileModal =
+    document.getElementById("profileModal");
+
+const profileNameInput =
+    document.getElementById("profileNameInput");
+
+const profileEmailInput =
+    document.getElementById("profileEmailInput");
+
+const profileAvatarText =
+    document.getElementById("profileAvatarText");
+
+const menuUserAvatar =
+    document.getElementById("menuUserAvatar");
+
+const profileSaveStatus =
+    document.getElementById("profileSaveStatus");
+
+
+function getCurrentSafeRouteUser() {
+
+    /*
+     * app.js should expose the Firebase user here.
+     */
+
+    if (window.safeRouteFirebaseUser) {
+        return window.safeRouteFirebaseUser;
+    }
+
+    return null;
+}
+
+
+function getUserInitial(name, email) {
+
+    const source =
+        String(name || email || "U")
+            .trim();
+
+    return source
+        ? source.charAt(0).toUpperCase()
+        : "U";
+}
+
+
+function openProfileModal() {
+
+    const user =
+        getCurrentSafeRouteUser();
+
+    if (!user) {
+
+        console.warn(
+            "No authenticated user available."
+        );
+
+        return;
+    }
+
+    const name =
+        user.displayName ||
+        "";
+
+    const email =
+        user.email ||
+        "";
+
+    if (profileNameInput) {
+        profileNameInput.value = name;
+    }
+
+    if (profileEmailInput) {
+        profileEmailInput.value = email;
+    }
+
+    const profileAccountEmail =
+        document.getElementById("profileAccountEmail");
+
+    if (profileAccountEmail) {
+        profileAccountEmail.textContent = email || "-";
+    }
+
+    const initial =
+        getUserInitial(
+            name,
+            email
+        );
+
+    if (profileAvatarText) {
+        profileAvatarText.textContent =
+            initial;
+    }
+
+    if (profileSaveStatus) {
+        profileSaveStatus.textContent = "";
+    }
+
+    if (profileModal) {
+        profileModal.classList.add("show");
+    }
+
+    const userMenu =
+    document.getElementById("userMenu");
+
+if (userMenu) {
+    userMenu.classList.remove("open");
+}
+}
+
+
+function closeProfileModal() {
+
+    if (profileModal) {
+        profileModal.classList.remove("show");
+    }
+}
+
+
+const profileButton =
+    document.getElementById(
+        "profileButton"
+    );
+
+if (profileButton) {
+
+    profileButton.addEventListener(
+        "click",
+        openProfileModal
+    );
+
+}
+
+
+const editProfileButton =
+    document.getElementById(
+        "editProfileButton"
+    );
+
+if (editProfileButton) {
+
+    editProfileButton.addEventListener(
+        "click",
+        openProfileModal
+    );
+
+}
+
+
+const closeProfileModalButton =
+    document.getElementById(
+        "closeProfileModal"
+    );
+
+if (closeProfileModalButton) {
+
+    closeProfileModalButton.addEventListener(
+        "click",
+        closeProfileModal
+    );
+
+}
+
+
+const cancelProfileButton =
+    document.getElementById(
+        "cancelProfileButton"
+    );
+
+if (cancelProfileButton) {
+
+    cancelProfileButton.addEventListener(
+        "click",
+        closeProfileModal
+    );
+
+}
+
+
+if (profileModal) {
+
+    profileModal.addEventListener(
+        "click",
+        function (event) {
+
+            if (
+                event.target ===
+                profileModal
+            ) {
+
+                closeProfileModal();
+
+            }
+
+        }
+    );
+
+}
+    </script>
+
+
+
+<script>
+(function () {
+    const report = document.getElementById("tripReport");
+    if (!report) return;
+
+    const observer = new MutationObserver(function () {
+        if (report.style.display === "block") {
+            report.style.display = "flex";
+        }
+    });
+
+    observer.observe(report, {
+        attributes: true,
+        attributeFilter: ["style"]
+    });
+})();
+</script>
+
+<script>
+(function () {
+    const visibleSave = document.getElementById("saveProfileButton");
+    const compatibilitySave = document.getElementById("saveProfileBtn");
+
+    if (visibleSave && compatibilitySave) {
+        visibleSave.addEventListener("click", function () {
+            compatibilitySave.click();
+        });
+    }
+})();
+</script>
+
+
+<script id="safeRouteReferenceCardNormalizer">
+(function () {
+    "use strict";
+
+    function normalizeCard(card) {
+        if (!card) return;
+
+        /*
+         * app.js can repaint an existing route-card after the first
+         * normalization. In that case the old markup comes back on the
+         * SAME element, so a dataset-only guard would prevent us from
+         * normalizing it again. Only skip cards that currently contain
+         * the compact reference markup.
+         */
+        if (card.querySelector(".route-card-main")) return;
+
+        const raw = (card.textContent || "").replace(/\s+/g, " ").trim();
+        const lower = raw.toLowerCase();
+
+        let type = card.dataset.routeType || "";
+        if (!type) {
+            if (lower.includes("safer") || lower.includes("safest")) type = "safest_route";
+            else if (lower.includes("fastest") || lower.includes("fast")) type = "fastest_route";
+            else type = "shortest_route";
+        }
+
+        const distanceMatch = raw.match(/Distance\s*([0-9.]+)\s*km/i);
+        const etaMatch = raw.match(/ETA\s*([0-9]+)\s*min/i);
+        const riskMatch = raw.match(/Risk\s*([0-9.]+)\s*\/\s*100/i);
+        const levelMatch = raw.match(/Level\s*(LOW|MEDIUM|HIGH)/i);
+
+        const distance = distanceMatch ? distanceMatch[1] + " km" : "--";
+        const eta = etaMatch ? etaMatch[1] + " min" : "--";
+        const risk = riskMatch ? Math.round(Number(riskMatch[1])) + "/100" : "--";
+        const level = levelMatch ? levelMatch[1].toLowerCase() : "medium";
+
+        const title = type === "safest_route" ? "Safest Route" :
+                      type === "fastest_route" ? "Fastest Route" : "Shortest Route";
+        const icon = type === "safest_route" ? "🛡" :
+                     type === "fastest_route" ? "▰" : "🍃";
+
+        card.dataset.routeType = type;
+        card.dataset.riskLevel = level;
+        card.dataset.srNormalized = "1";
+
+        card.innerHTML = `
+            <div class="route-card-main">
+                <div class="route-card-icon" aria-hidden="true">${icon}</div>
+                <div class="route-card-text">
+                    <div class="route-card-title-text">${title}</div>
+                    <div class="route-card-meta">${distance} &nbsp;•&nbsp; ${eta}</div>
+                </div>
+                <div class="route-card-risk">
+                    <div class="route-risk-level">${level.charAt(0).toUpperCase() + level.slice(1)} Risk</div>
+                    <div class="route-risk-score">${risk}</div>
+                </div>
+                <div class="route-card-arrow">›</div>
+            </div>`;
+
+        card.style.order = type === "safest_route" ? "1" : type === "fastest_route" ? "2" : "3";
+    }
+
+    function normalizeRoutes() {
+        const container = document.getElementById("routesContainer");
+        if (!container) return;
+        container.querySelectorAll(".route-card").forEach(normalizeCard);
+    }
+
+    function start() {
+        normalizeRoutes();
+        const container = document.getElementById("routesContainer");
+        if (!container) return;
+        const observer = new MutationObserver(normalizeRoutes);
+        observer.observe(container, { childList: true, subtree: true });
+
+        /* app.js may repaint existing cards without replacing the card node.
+           A short, bounded watcher catches that repaint without touching any
+           routing logic. */
+        let passes = 0;
+        const repaintWatcher = setInterval(function () {
+            normalizeRoutes();
+            passes += 1;
+            if (passes >= 30) clearInterval(repaintWatcher);
+        }, 250);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+        start();
+    }
+})();
+</script>
+
+
+<script id="safeRouteReferenceInteractions">
+(function () {
+    "use strict";
+
+    function getExplanation() {
+        return document.getElementById("routeSafetyExplanation");
+    }
+
+    function toggleExplanation(card) {
+        const explanation = getExplanation();
+        if (!explanation) return;
+
+        const willOpen = !explanation.classList.contains("is-expanded");
+        explanation.classList.toggle("is-expanded", willOpen);
+
+        if (willOpen) {
+            explanation.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+
+        document.querySelectorAll("#routesContainer .route-card").forEach(function (item) {
+            item.classList.toggle("explanation-open", item === card && willOpen);
+        });
+    }
+
+    function bindArrow(card) {
+        if (!card || card.dataset.arrowBound === "1") return;
+        const arrow = card.querySelector(".route-card-arrow");
+        if (!arrow) return;
+
+        card.dataset.arrowBound = "1";
+        arrow.setAttribute("role", "button");
+        arrow.setAttribute("tabindex", "0");
+        arrow.setAttribute("aria-label", "Show why this route");
+        arrow.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleExplanation(card);
+        });
+        arrow.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleExplanation(card);
+            }
+        });
+    }
+
+    function bindAllArrows() {
+        document.querySelectorAll("#routesContainer .route-card").forEach(bindArrow);
+    }
+
+    function fallbackLiveRisk() {
+        const card = document.querySelector("#routesContainer .route-card.selected") ||
+                     document.querySelector('#routesContainer .route-card[data-route-type="safest_route"]');
+        const riskCard = document.getElementById("riskCard");
+        const scoreNode = document.getElementById("riskScore");
+        const levelNode = document.getElementById("riskLevel");
+        if (!riskCard || !scoreNode || !levelNode || !card) return;
+
+        const scoreText = card.querySelector(".route-risk-score")?.textContent?.trim() || "";
+        const levelText = card.querySelector(".route-risk-level")?.textContent?.replace(/\s*Risk\s*$/i, "").trim() || "";
+
+        if ((scoreNode.textContent || "").trim() === "--" && scoreText) {
+            scoreNode.textContent = scoreText.replace(/\/100$/, "");
+        }
+        if ((levelNode.textContent || "").trim() === "--" && levelText) {
+            levelNode.textContent = levelText + " Risk";
+        }
+
+        const roadNode = document.getElementById("roadName");
+        if (roadNode && roadNode.textContent.trim() === "Waiting for GPS...") {
+            roadNode.textContent = "Selected route";
+        }
+    }
+
+    function start() {
+        bindAllArrows();
+        fallbackLiveRisk();
+
+        const routes = document.getElementById("routesContainer");
+        if (routes) {
+            const observer = new MutationObserver(function () {
+                bindAllArrows();
+                fallbackLiveRisk();
+            });
+            observer.observe(routes, { childList: true, subtree: true, characterData: true });
+        }
+
+        const riskCard = document.getElementById("riskCard");
+        if (riskCard) {
+            riskCard.style.display = "block";
+            const riskObserver = new MutationObserver(function () {
+                if (riskCard.style.display === "none") {
+                    riskCard.style.display = "block";
+                }
+            });
+            riskObserver.observe(riskCard, { attributes: true, attributeFilter: ["style", "class"] });
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+        start();
+    }
+})();
+</script>
+
+<script id="lastTripUiRuntimeFix">
+(function () {
+  "use strict";
+
+  function byId(id){ return document.getElementById(id); }
+
+  function saveLastTrip(){
+    const report = byId("tripReport");
+    if (!report) return;
+    const values = {
+      distance: byId("tripReportDistance")?.textContent || "--",
+      duration: byId("tripReportDuration")?.textContent || "--",
+      averageRisk: byId("tripReportAverageRisk")?.textContent || "--",
+      highestRisk: byId("tripReportHighestRisk")?.textContent || "--",
+      highRiskCount: byId("tripReportHighRiskCount")?.textContent || "0",
+      assessment: byId("tripReportAssessment")?.textContent || "Journey completed.",
+      time: Date.now()
+    };
+    try { sessionStorage.setItem("safeRouteLastTrip", JSON.stringify(values)); } catch(e) {}
+    renderLastTrip(values);
+  }
+
+  function renderLastTrip(values){
+    if (!values) return;
+    const card = byId("lastTripCard");
+    if (!card) return;
+    const set = (id, value) => { const el=byId(id); if(el) el.textContent=value; };
+    set("lastTripDistance", values.distance);
+    set("lastTripDuration", values.duration);
+    set("lastTripAverageRisk", values.averageRisk);
+    set("lastTripHighestRisk", values.highestRisk);
+    set("lastTripHighRiskCount", values.highRiskCount);
+    set("lastTripAssessment", values.assessment);
+    card.classList.add("has-data");
+  }
+
+  function loadLastTrip(){
+    try {
+      const raw=sessionStorage.getItem("safeRouteLastTrip");
+      if(raw) renderLastTrip(JSON.parse(raw));
+    } catch(e) {}
+  }
+
+  function watchReport(){
+    const report=byId("tripReport");
+    if(!report) return;
+
+    const capture = function(){
+      const inlineVisible = report.style.display === "block" || report.style.display === "flex";
+      const classVisible = report.classList.contains("show");
+      const hasReportData =
+        (byId("tripReportDistance")?.textContent || "").trim() !== "--" ||
+        (byId("tripReportDuration")?.textContent || "").trim() !== "--";
+      if (inlineVisible || classVisible || hasReportData) setTimeout(saveLastTrip, 30);
+    };
+
+    const observer = new MutationObserver(capture);
+    observer.observe(report,{attributes:true,childList:true,subtree:true,characterData:true,attributeFilter:["style","class"]});
+    capture();
+  }
+
+  function start(){
+    const toggle=byId("lastTripToggle");
+    const card=byId("lastTripCard");
+    if(toggle && card){
+      toggle.addEventListener("click",function(){
+        const expanded=card.classList.toggle("expanded");
+        toggle.setAttribute("aria-expanded",String(expanded));
+      });
+    }
+    loadLastTrip();
+    watchReport();
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded",start,{once:true});
+  else start();
+})();
+</script>
+
+<script id="lastTripGuaranteedRuntime">
+(function () {
+  "use strict";
+  function get(id){ return document.getElementById(id); }
+  function copyReportToLastTrip(){
+    const report=get("tripReport"), card=get("lastTripCard");
+    if(!report || !card) return;
+    const distance=(get("tripReportDistance")?.textContent||"").trim();
+    const duration=(get("tripReportDuration")?.textContent||"").trim();
+    const average=(get("tripReportAverageRisk")?.textContent||"").trim();
+    const highest=(get("tripReportHighestRisk")?.textContent||"").trim();
+    const count=(get("tripReportHighRiskCount")?.textContent||"").trim();
+    const assessment=(get("tripReportAssessment")?.textContent||"").trim();
+    const hasData=[distance,duration,average,highest].some(v=>v && v!=="--");
+    if(!hasData) return;
+    const set=(id,value,fallback="--")=>{const n=get(id);if(n)n.textContent=value||fallback;};
+    set("lastTripDistance",distance); set("lastTripDuration",duration);
+    set("lastTripAverageRisk",average); set("lastTripHighestRisk",highest);
+    set("lastTripHighRiskCount",count,"0"); set("lastTripAssessment",assessment,"Journey completed.");
+    card.classList.add("has-data");
+    try{sessionStorage.setItem("safeRouteLastTrip",JSON.stringify({distance,duration,averageRisk:average,highestRisk:highest,highRiskCount:count||"0",assessment:assessment||"Journey completed.",time:Date.now()}));}catch(e){}
+  }
+  function loadSavedTrip(){
+    try{
+      const raw=sessionStorage.getItem("safeRouteLastTrip"); if(!raw)return;
+      const v=JSON.parse(raw), card=get("lastTripCard"); if(!card)return;
+      const set=(id,value)=>{const n=get(id);if(n)n.textContent=value??"--";};
+      set("lastTripDistance",v.distance); set("lastTripDuration",v.duration); set("lastTripAverageRisk",v.averageRisk);
+      set("lastTripHighestRisk",v.highestRisk); set("lastTripHighRiskCount",v.highRiskCount||"0"); set("lastTripAssessment",v.assessment||"Journey completed.");
+      card.classList.add("has-data");
+    }catch(e){}
+  }
+  function start(){
+    loadSavedTrip();
+    const report=get("tripReport");
+    if(report){
+      new MutationObserver(copyReportToLastTrip).observe(report,{attributes:true,childList:true,subtree:true,characterData:true});
+    }
+    [100,300,700,1200].forEach(d=>setTimeout(copyReportToLastTrip,d));
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
+
+
+
+<script id="finalUiRuntimeFix">
+(function () {
+  "use strict";
+
+  function syncRouteSheet() {
+    const panel = document.getElementById("bottomPanel");
+    const routes = document.getElementById("routesContainer");
+    if (!panel || !routes) return;
+    const hasCards = routes.querySelectorAll(".route-card").length > 0;
+    panel.classList.toggle("has-routes", hasCards);
+  }
+
+  function setupTripReport() {
+    const report = document.getElementById("tripReport");
+    if (!report || report.dataset.shellReady === "1") return;
+    const shell = document.createElement("div");
+    shell.className = "trip-report-card-shell";
+    while (report.firstChild) shell.appendChild(report.firstChild);
+    report.appendChild(shell);
+    report.dataset.shellReady = "1";
+
+    const observer = new MutationObserver(function () {
+      if (report.style.display === "block" || report.style.display === "flex") {
+        report.style.display = "flex";
+      }
+    });
+    observer.observe(report, { attributes: true, attributeFilter: ["style"] });
+  }
+
+  function start() {
+    syncRouteSheet();
+    setupTripReport();
+    const routes = document.getElementById("routesContainer");
+    if (routes) {
+      new MutationObserver(syncRouteSheet).observe(routes, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
+
+</body>
+</html>
